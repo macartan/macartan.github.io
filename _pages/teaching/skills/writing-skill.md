@@ -84,6 +84,7 @@ Understated and precise. Let substance carry weight.
 - Prefer concrete nouns and verbs over stacked modifiers
 - Err on the side of modesty when that is all that is warranted: *may*, *can*, *suggests*, *is consistent with*, *under these conditions*
 - Report null and negative results plainly
+- Use "my theory" sparingly unless really there is a theoretical contribution rather than a hypothesis or expectation
 
 When editing scholarly text, strip empty intensifiers and replace with specifics (if available; with track changes). Soften these sobriety rules to recommendation letters.
 
@@ -142,11 +143,11 @@ Better: X was not designed to produce a decline in Y
 
 Avoid the passive voice. Agents first please. Avoid ambiguity about who the actor is in case of multiple actors.
 
-
 ### Hand-holding quantitative walk throughs
 
-When the reader must follow an algorithm on numbers, walk the arithmetic. Do not only report the result.
+When walking though the derivation of a quantity. 
 
+- Do not only report the result.
 - Show the calculation: $\delta_{+}=\min(1-0.2,0.6)=0.6$, not only $\delta_{+}=0.6$
 - Keep the updated state explicit after each step
 - Give probabilities as a computed ratio, then the fraction
