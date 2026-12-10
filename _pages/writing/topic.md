@@ -26,11 +26,10 @@ topics:
 
 <a name="top"></a>
 
-<div class="box-row">
+<div class="box-row box-row-4">
 {% for t in page.topics %}
   <a class="box box-link" href="#{{ t.key | slugify }}">
     <h3>{{ t.label }}</h3>
-    <p>→ Papers</p>
   </a>
 {% endfor %}
 </div>
