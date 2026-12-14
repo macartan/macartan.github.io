@@ -6,7 +6,7 @@ Recent work retires the top-level projects nav, rebuilds the CV under `cv/` as Q
 
 - Projects nav retired; material moved into research, teaching, and [live projects](/writing/live_projects/).
 - Bibliography layout fields tightened (selected and related bib metadata for writing pages).
-- About page title is **bio | cv**; long SEO-style description blurb removed. CV slice via `_includes/cv_embed.html`.
+- About page **title** is **about** (nav/page name); visible blurb (`description`) is **bio | cv**. CV slice via `_includes/cv_embed.html`.
 
 ## Quarto CV (`cv/`)
 
@@ -14,6 +14,7 @@ Recent work retires the top-level projects nav, rebuilds the CV under `cv/` as Q
 - Data in `cv/data/*.csv` plus `papers.bib`; Other publications driven by `other.csv`.
 - Moves into Other publications include AER P&P `fearon2009can` (Fearon, Humphreys, Weinstein 2009).
 - Fold structure: top-level sections; subsections open on demand. Professional positions is one fold with plain **Current** / **Previous** labels—not nested folds.
+- Presentation years in `presentations.csv` link out to slide decks where available (including Rice University 2024); research-integrity/standards talk left unlinked.
 
 ## HTML / PDF consistency
 
