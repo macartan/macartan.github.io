@@ -3,9 +3,12 @@ h1.title { font-size: 1.8rem; margin-bottom: 0.2rem; }
 .subtitle { color: #444; margin-bottom: 1.2rem; }
 .cv-contact { text-align: center; margin: 0.4rem 0 1.4rem; color: #333; }
 
+/* Match summary ▸ width + gap so fold body lines up under header text */
+:root { --cv-marker: calc(1em + 0.25rem); }
+
 /* Fallback if any bare headings remain */
-h2 { font-size: 1.35rem; margin-top: 1.6rem; margin-bottom: 0.5rem; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; }
-h3 { font-size: 1.1rem; margin-top: 1rem; }
+h2 { font-size: 1.25rem; margin-top: 1.6rem; margin-bottom: 0.5rem; color: #3a5a7c; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; }
+h3 { font-size: 0.98rem; margin-top: 0.75rem; margin-left: var(--cv-marker); color: #666; font-weight: 500; }
 
 details { margin: 0.35rem 0; }
 details > summary {
@@ -22,13 +25,19 @@ details > summary::before {
 }
 details[open] > summary::before { content: "▾"; }
 
-/* Top-level folds: uniform section look */
+/* Body / nested folds: align with header text (past the triangle) */
+details > :not(summary) {
+  margin-left: var(--cv-marker);
+}
+
+/* Top-level folds: blue section heads */
 details.cv-fold-h2 {
   margin: 0.85rem 0;
 }
 details.cv-fold-h2 > summary {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 600;
+  color: #3a5a7c;
   border-bottom: 1px solid #ddd;
   padding-bottom: 0.25rem;
   margin-bottom: 0.35rem;
@@ -36,11 +45,13 @@ details.cv-fold-h2 > summary {
 
 /* Nested subsections: only visible after parent opens */
 details.cv-fold-h2 details.cv-fold-h3 {
-  margin: 0.3rem 0 0.3rem 0.15rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
 }
 details.cv-fold-h3 > summary {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #666;
 }
 
 .cv-item { margin: 0.35rem 0; }

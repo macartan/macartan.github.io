@@ -33,18 +33,21 @@
 .about-bio {
   margin-bottom: 1.5rem;
 
-  > p {
-    margin-bottom: 0.35rem;
+  .about-bio-lead {
+    margin: 0 0 0.35rem;
+    line-height: 1.6;
   }
 
   .about-bio-more {
+    display: inline;
     margin: 0;
 
     > summary {
+      display: inline;
       cursor: pointer;
       list-style: none;
       color: var(--global-theme-color);
-      font-size: 0.95rem;
+      font-size: inherit;
 
       &::-webkit-details-marker {
         display: none;
@@ -62,19 +65,33 @@
 
     .about-bio-more-body {
       display: block;
-      margin-top: 0.75rem;
+      margin-top: 0.85rem;
+
+      p {
+        margin: 0 0 0.85rem;
+      }
+
+      ul {
+        margin: 0.35rem 0 0.85rem;
+      }
     }
   }
 }
 
 .cv-embed {
+  // Match summary ▸ width + gap so fold body lines up under header text
+  --cv-marker: calc(1em + 0.25rem);
+
   margin-top: 1.5rem;
   max-width: 900px;
 
-  .cv-contact {
-    text-align: center;
-    margin: 0.4rem 0 1.4rem;
-    color: var(--global-text-color);
+  .cv-embed-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--global-theme-color);
+    margin: 0 0 0.75rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    padding-bottom: 0.3rem;
   }
 
   details {
@@ -102,25 +119,33 @@
     content: "▾";
   }
 
+  // Body / nested folds: align with header text (past the triangle)
+  details > :not(summary) {
+    margin-left: var(--cv-marker);
+  }
+
   details.cv-fold-h2 {
     margin: 0.85rem 0;
   }
 
   details.cv-fold-h2 > summary {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 600;
+    color: var(--global-theme-color);
     border-bottom: 1px solid var(--global-divider-color);
     padding-bottom: 0.25rem;
     margin-bottom: 0.35rem;
   }
 
   details.cv-fold-h2 details.cv-fold-h3 {
-    margin: 0.3rem 0 0.3rem 0.15rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
   }
 
   details.cv-fold-h3 > summary {
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--global-text-color-light, #666);
   }
 
   .cv-item {

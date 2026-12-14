@@ -297,6 +297,7 @@
   set text(size: 8pt, fill: luma(100))
   align(center)[#datetime.today().display("[day] [month repr:long] [year]")]
 })
+#show link: set text(fill: rgb("#c45c14"))
 #align(center)[
   #text(size: 1.5em)[Macartan Humphreys] \
   #text(size: 1.1em)[Curriculum Vitae]
