@@ -129,12 +129,12 @@
 
   a,
   a:visited {
-    color: #c45c14;
+    color: var(--global-theme-color);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
   a:hover {
-    color: #a04810;
+    color: var(--global-hover-color);
   }
 }

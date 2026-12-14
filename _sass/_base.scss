@@ -43,9 +43,23 @@ p, h1, h2, h3, h4, h5, h6, em, div, li, span, strong {
   font-family: Dahrendorf,MonitorProNormal,Roboto,"Helvetica Neue",Arial,Helvetica,sans-serif;
 }
 
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+}
 
 hr {
+  border: 0;
   border-top: 1px solid var(--global-divider-color);
+  margin: 1.25rem 0;
 }
 
 table {
@@ -73,11 +87,11 @@ figure, img {
 }
 
 blockquote {
-  background: var(--global-bg-color);
-  border-left: 2px solid var(--global-theme-color);
+  background: transparent;
+  border-left: 1px solid var(--global-theme-color);
   margin: 1.5em 10px;
-  padding: 0.5em 10px;
-  font-size: 1.2rem;
+  padding: 0.35em 0.85em;
+  font-size: 1.15rem;
 }
 
 // Math
@@ -100,6 +114,9 @@ blockquote {
 
 .card {
   background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  box-shadow: none;
+  border-radius: 0.15rem;
 
   img {
     width: 100%;
@@ -120,12 +137,19 @@ blockquote {
   }
 }
 
+// Quiet Bootstrap shadow utilities (teaching/topic cards, etc.)
+.shadow,
+.shadow-sm,
+.shadow-lg {
+  box-shadow: none !important;
+}
+
 // Two columns of content boxes. Page source stays markdown inside each box.
 .box-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
 
   @media (max-width: 767px) {
     grid-template-columns: 1fr;
@@ -158,17 +182,17 @@ blockquote {
 .box {
   background-color: var(--global-card-bg-color);
   border: 1px solid var(--global-divider-color);
-  border-radius: 0.25rem;
-  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-  padding: 1.25rem;
+  border-radius: 0.15rem;
+  box-shadow: none;
+  padding: 1rem 1.1rem;
   text-align: left;
   hyphens: manual;
   -webkit-hyphens: manual;
 
   h3 {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     margin-top: 0;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
     text-align: left;
     hyphens: manual;
   }
@@ -308,7 +332,19 @@ a.box.box-link {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
-  opacity: 0.95;
+  opacity: 0.97;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+
+  .navbar-brand {
+    font-size: 1.05rem;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
 }
 .navbar .dropdown-menu {
   background-color: var(--global-bg-color);
@@ -421,7 +457,7 @@ a.box.box-link {
 .social {
   text-align: center;
   .contact-icons {
-    font-size: 2rem;
+    font-size: 1.55rem;
     a {
       i::before {
         color: var(--global-text-color);
@@ -435,7 +471,7 @@ a.box.box-link {
     }
   }
   .contact-note {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -443,16 +479,17 @@ a.box.box-link {
 // Footer
 footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
-  font-size: 0.75rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.7rem;
   .container {
     color: var(--global-footer-text-color);
-    padding-top: 9px;
-    padding-bottom: 8px;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
   a {
     color: var(--global-footer-link-color);
     &:hover {
-      color: var(--global-theme-color);
+      color: var(--global-hover-color);
       text-decoration: none;
     }
   }
@@ -460,9 +497,9 @@ footer.fixed-bottom {
 
 footer.sticky-bottom {
   border-top: 1px solid var(--global-divider-color);
-  padding-top: 40px;
-  padding-bottom: 40px;
-  font-size: 0.9rem;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+  font-size: 0.85rem;
 }
 
 // CV
@@ -473,14 +510,17 @@ footer.sticky-bottom {
   .card {
     background-color: var(--global-card-bg-color);
     border: 1px solid var(--global-divider-color);
+    box-shadow: none;
     
     .list-group-item {
       background-color: inherit;
       border-color: var(--global-divider-color);
 
       .badge {
-        color: var(--global-card-bg-color) !important;
-        background-color: var(--global-theme-color) !important;
+        color: var(--global-theme-color) !important;
+        background-color: transparent !important;
+        border: 1px solid var(--global-theme-color);
+        font-weight: 500;
       }
     }
   }
@@ -499,11 +539,11 @@ footer.sticky-bottom {
 .header-bar {
   border-bottom: 1px solid var(--global-divider-color);
   text-align: center;
-  padding-top: 2rem;
-  padding-bottom: 3rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
   h1 {
-    color: var(--global-theme-color);
-    font-size: 5rem;
+    color: var(--global-text-color);
+    font-size: 3.25rem;
   }
 }
 
@@ -619,7 +659,7 @@ footer.sticky-bottom {
   }
 
   h2.category {
-    color: var(--global-divider-color);
+    color: var(--global-text-color-light);
     border-bottom: 1px solid var(--global-divider-color);
     padding-top: 0.5rem;
     margin-top: 2rem;
@@ -634,8 +674,8 @@ footer.sticky-bottom {
 .publications {
   margin-top: 2rem;
   h1 {
-    color: var(--global-theme-color);
-    font-size: 2rem;
+    color: var(--global-text-color);
+    font-size: 1.85rem;
     text-align: center;
     margin-top: 1em;
     margin-bottom: 1em;
@@ -643,14 +683,14 @@ footer.sticky-bottom {
   h2 {
     margin-bottom: 1rem;
     span {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
     }
   }
   h2.year {
-    color: var(--global-divider-color);
+    color: var(--global-text-color-light);
     border-top: 1px solid var(--global-divider-color);
-    padding-top: 1rem;
-    margin-top: 2rem;
+    padding-top: 0.85rem;
+    margin-top: 1.75rem;
     margin-bottom: -2rem;
     text-align: right;
   }
@@ -671,11 +711,14 @@ footer.sticky-bottom {
         margin-bottom: 0.5rem;
         abbr {
           display: inline-block;
-          background-color: var(--global-theme-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
+          background-color: transparent;
+          border: 1px solid var(--global-theme-color);
+          color: var(--global-theme-color);
+          padding-left: 0.65rem;
+          padding-right: 0.65rem;
+          font-size: 0.85rem;
           a {
-            color: white;
+            color: var(--global-theme-color);
             &:hover {
               text-decoration: none;
             }
@@ -770,13 +813,15 @@ figure.highlight {
 }
 
 pre {
-  color: var(--global-theme-color);
+  color: var(--global-text-color);
   background-color: var(--global-code-bg-color);
-  border-radius: 6px;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 3px;
   padding: 6px 12px;
   pre, code {
     background-color: transparent;
     border-radius: 0;
+    border: 0;
     padding: 0;
   }
 }
@@ -784,8 +829,8 @@ pre {
 code {
   color: var(--global-theme-color);
   background-color: var(--global-code-bg-color);
-  border-radius: 3px;
-  padding: 3px 3px;
+  border-radius: 2px;
+  padding: 2px 4px;
 }
 
 
@@ -820,8 +865,8 @@ html.transition *:after {
   }
   .post-content{
     blockquote {
-      border-left: 5px solid var(--global-theme-color);
-      padding: 8px;
+      border-left: 1px solid var(--global-theme-color);
+      padding: 6px 10px;
     }
   }
 }
