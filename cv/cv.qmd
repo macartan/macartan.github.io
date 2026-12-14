@@ -1,0 +1,541 @@
+﻿---
+title: "Macartan Humphreys"
+subtitle: "Curriculum Vitae"
+author: ""
+date: ""
+format:
+  html:
+    toc: false
+    embed-resources: true
+    theme: journal
+    css: cv.css
+    code-tools: false
+    echo: false
+  typst:
+    toc: false
+    papersize: a4
+    margin:
+      x: 1.5cm
+      y: 1.4cm
+    fontsize: 9pt
+execute:
+  echo: false
+  warning: false
+---
+
+```{=typst}
+#set page(footer: context {
+  set text(size: 8pt, fill: luma(100))
+  align(center)[#datetime.today().display("[day] [month repr:long] [year]")]
+})
+```
+
+```{python}
+#| echo: false
+#| label: setup
+from __future__ import annotations
+
+import csv
+import html
+import os
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+import parse_bib as _pb
+from parse_bib import parse_bib
+
+HERE = Path(_pb.__file__).resolve().parent
+DATA = HERE / "data"
+BIB = HERE.parent / "_bibliography" / "papers.bib"
+PDF_BASE = "https://macartan.github.io/assets/pdf/"
+CHAPTER_OFF = {"nellis2019learning", "humphreys2007political"}
+SVC_ORDER = ["Journals", "Professional associations", "Committees", "Advisory boards"]
+TODAY = date.today().strftime("%d %B %Y")
+
+_argv = " ".join(sys.argv).lower()
+_env_bits = " ".join(f"{k}={v}" for k, v in os.environ.items() if any(s in k.upper() for s in ("QUARTO", "FORMAT", "TYPST"))).lower()
+IS_TYPST = (
+    os.environ.get("CV_FORMAT", "").lower() == "typst"
+    or "typst" in _argv
+    or "typst" in _env_bits
+)
+IS_HTML = not IS_TYPST
+
+def read_csv(name: str) -> list[dict]:
+    with (DATA / name).open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+def year_key(y: str) -> int:
+    digits = "".join(ch for ch in str(y) if ch.isdigit())
+    return int(digits[:4]) if digits else 0
+
+def esc(s: str) -> str:
+    return html.escape(s or "", quote=False)
+
+def md_link(text: str, url: str) -> str:
+    if not url:
+        return text
+    return f"[{text}]({url})"
+
+def linkify(text: str, mapping: list[tuple[str, str]]) -> str:
+    if not text:
+        return text
+    mapping = sorted(mapping, key=lambda x: -len(x[0]))
+    out = text
+    for phrase, url in mapping:
+        if not phrase or not url or phrase not in out:
+            continue
+        out = re.sub(re.escape(phrase), lambda m: md_link(phrase, url), out, count=1)
+    return out
+
+ORG_LINKS = [
+    ("Institutions and Political Inequality", "https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality"),
+    ("IPI unit", "https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality"),
+    ("WZB Berlin Social Science Center", "http://www.wzb.eu"),
+    ("Trinity College Dublin", "https://www.tcd.ie/political-science/"),
+    ("Columbia University", "https://polisci.columbia.edu/"),
+    ("Humboldt University", "https://www.sowi.hu-berlin.de/de/lehrbereiche"),
+    ("Harvard Academy for International and Area Studies", "https://academy.wcfia.harvard.edu/"),
+    ("European Political Science Society (EPSS)", "https://epssnet.org/"),
+    ("Evidence on Governance and Politics (EGAP)", "https://egap.org/"),
+    ("German Economics Association Research Group on Development Economics", "https://entwicklungsoekonomischer-ausschuss.de/ueber/subpage1/?lang=en"),
+    ("World Food Programme", "https://www.wfp.org/publications/annual-report-strategic-advisory-panel-impact-evaluation-wfp"),
+    ("IPA", "https://www.poverty-action.org/people/macartan-humphreys"),
+    ("Center of Excellence for Development Impact and Learning (CEDIL)", "https://cedilprogramme.org/cedil-research-priorities/"),
+    ("Contemporary African Political Economy Research Seminar (CAPERS)", "https://capersconference.wordpress.com/conference/previous-capers/"),
+    ("APSA Committee on Human Subjects Research", "https://www.apsanet.org/TASK-FORCES"),
+    ("Households in Conflict Network (HiCN)", "http://www.hicn.org/"),
+    ("DeclareDesign", "https://declaredesign.org/"),
+]
+
+# Education: link institutions except Trinity (requested)
+ORG_LINKS_EDU = [x for x in ORG_LINKS if x[0] != "Trinity College Dublin"]
+
+def pub_primary_url(e: dict) -> str:
+    if e.get("html"):
+        return e["html"]
+    if e.get("doi"):
+        return f"https://doi.org/{e['doi']}"
+    if e.get("pdf"):
+        return PDF_BASE + e["pdf"]
+    return ""
+
+def links_md(e: dict) -> str:
+    bits = []
+    if e.get("pdf"):
+        bits.append(md_link("pdf", PDF_BASE + e["pdf"]))
+    if e.get("html"):
+        bits.append(md_link("html", e["html"]))
+    if e.get("doi"):
+        bits.append(md_link("doi", f"https://doi.org/{e['doi']}"))
+    return (" · ".join(bits)) if bits else ""
+
+def format_pub(e: dict, kind: str, n: int) -> str:
+    authors = e.get("authors", "")
+    title = e.get("title", "")
+    year = e.get("year", "")
+    venue = e.get("venue", "")
+    publisher = e.get("publisher", "")
+    pages = e.get("pages", "")
+    note = e.get("note", "")
+    title_url = pub_primary_url(e)
+    title_md = md_link(f"*{title}*", title_url) if title_url else f"*{title}*"
+    parts = [f"**{n}**"]
+    if authors:
+        parts.append(authors)
+    parts.append(title_md)
+    if kind == "chapter":
+        ed = e.get("editor", "")
+        bits = []
+        if venue:
+            bits.append(f"In {venue}")
+        if ed:
+            bits.append(f"edited by {ed}")
+        if publisher:
+            bits.append(publisher)
+        if pages:
+            bits.append(f"pp. {pages}")
+        if note:
+            bits.append(note)
+        if year:
+            bits.append(str(year))
+        if bits:
+            parts.append(". ".join(bits))
+    elif kind == "book":
+        bits = [x for x in [publisher, note, year] if x]
+        if bits:
+            parts.append(". ".join(str(x) for x in bits))
+    elif kind == "other":
+        bits = [x for x in [venue, note, year] if x]
+        if bits:
+            parts.append(". ".join(str(x) for x in bits))
+    else:
+        bits = [x for x in [venue, pages, note, year] if x]
+        if bits:
+            parts.append(". ".join(str(x) for x in bits))
+    body = ". ".join(parts) + "."
+    extra = links_md(e)
+    if extra:
+        body = f"{body} {extra}"
+    return body
+
+def fold_md(summary: str, body: str, open_: bool = False) -> str:
+    if IS_TYPST:
+        return f"**{summary}**\n\n{body}\n"
+    op = " open" if open_ else ""
+    return f"<details{op}><summary>{esc(summary)}</summary>\n\n{body}\n\n</details>\n"
+
+def item_block(lines: list[str]) -> str:
+    return "\n\n".join(lines)
+
+def numbered_pubs(entries: list[dict], kind: str) -> str:
+    ordered = sorted(
+        entries,
+        key=lambda e: (year_key(e["year"]), e.get("title", "")),
+        reverse=True,
+    )
+    n = len(ordered)
+    return item_block([format_pub(e, kind, n - i) for i, e in enumerate(ordered)])
+
+entries = parse_bib(BIB)
+by_key = {e["key"]: e for e in entries}
+
+books = [e for e in entries if e["type"] == "book"]
+articles = [e for e in entries if e["type"] == "article"]
+chapters = [e for e in entries if e["type"] == "incollection" and e["key"] not in CHAPTER_OFF]
+
+other_rows = read_csv("other.csv")
+other = []
+for row in other_rows:
+    e = by_key.get(row["bibkey"])
+    if e is None:
+        other.append(
+            {
+                "key": row["bibkey"],
+                "year": row.get("year", ""),
+                "title": row.get("title", ""),
+                "authors": "Macartan Humphreys",
+                "venue": row.get("outlet", ""),
+                "pdf": "",
+                "html": "",
+                "doi": "",
+                "note": "",
+                "editor": "",
+                "publisher": "",
+                "pages": "",
+            }
+        )
+    else:
+        other.append(e)
+
+positions = read_csv("positions.csv")
+education = read_csv("education.csv")
+awards = read_csv("awards.csv")
+software = read_csv("software.csv")
+presentations = read_csv("presentations.csv")
+teaching = read_csv("teaching.csv")
+service = read_csv("service.csv")
+phd = read_csv("phd.csv")
+extra = read_csv("extra.csv")
+award_links = {(r.get("match") or "").strip(): (r.get("url") or "").strip()
+               for r in read_csv("award_links.csv") if (r.get("match") or "").strip()}
+
+columbia_linked = False
+pos_lines = []
+for r in positions:
+    years = (r.get("years") or "").strip()
+    title = r.get("title") or r.get("role") or ""
+    org = r.get("organization") or ""
+    loc = r.get("location") or ""
+    note = r.get("note") or ""
+    # Link Columbia only on the first occurrence
+    if columbia_linked:
+        org_mapping = [x for x in ORG_LINKS if x[0] != "Columbia University"]
+    else:
+        org_mapping = ORG_LINKS
+    title_l = linkify(title, org_mapping)
+    org_l = linkify(org, org_mapping)
+    if "Columbia University" in org or "Columbia University" in title:
+        columbia_linked = True
+    if years:
+        line = f"**{years}** {title_l}, {org_l}".strip()
+    else:
+        line = f"{title_l}, {org_l}".strip()
+    if loc:
+        line += f" ({loc})"
+    if note:
+        line += f". {note}"
+    pos_lines.append(line)
+
+edu_lines = []
+for r in education:
+    year = r.get("year") or ""
+    degree = r.get("degree") or ""
+    inst = r.get("institution") or ""
+    note = r.get("note") or ""
+    inst_l = linkify(inst, ORG_LINKS_EDU)
+    line = f"**{year}** {degree}, {inst_l}"
+    if note:
+        line += f". {note}"
+    edu_lines.append(line)
+
+aw_prize = [r for r in awards if (r.get("type") or "").strip().lower() == "prize"]
+aw_grant = [r for r in awards if (r.get("type") or "").strip().lower() == "grant"]
+
+def award_line(r: dict) -> str:
+    year = r.get("year") or ""
+    title = r.get("title") or r.get("award") or ""
+    note = r.get("note") or r.get("detail") or ""
+    for phrase, url in sorted(award_links.items(), key=lambda x: -len(x[0])):
+        if phrase and url and phrase in title:
+            title = title.replace(phrase, md_link(phrase, url), 1)
+            break
+    note = linkify(note, ORG_LINKS + list(award_links.items()))
+    title = linkify(title, ORG_LINKS)
+    line = f"**{year}** {title}"
+    if note:
+        line += f". {note}"
+    return line
+
+def soft_line(r: dict) -> str:
+    pkg = r.get("package") or r.get("name") or ""
+    year = r.get("year") or ""
+    desc = r.get("description") or ""
+    authors = r.get("authors") or r.get("collaborators") or ""
+    url = (r.get("url") or "").strip()
+    pkg_md = md_link(f"*{pkg}*", url) if url else f"*{pkg}*"
+    line = f"**{year}** {pkg_md}. {desc}"
+    if authors:
+        line += f" With {authors}."
+    return line
+
+soft_current = [soft_line(r) for r in software if (r.get("status") or "current").strip().lower() != "previous"]
+soft_previous = [soft_line(r) for r in software if (r.get("status") or "").strip().lower() == "previous"]
+
+pres_bits = []
+for r in presentations:
+    venue = r.get("venue") or ""
+    years = r.get("years") or ""
+    url = (r.get("url") or "").strip()
+    label = f"{venue} ({years})" if years else venue
+    if url:
+        pres_bits.append(md_link(label, url))
+    else:
+        pres_bits.append(label)
+pres_para = "Presentations at conferences and seminars including " + "; ".join(pres_bits) + "."
+
+teach_lines = []
+for r in teaching:
+    theme = (r.get("theme") or "").strip()
+    text = (r.get("text") or r.get("item") or "").strip()
+    if theme and text:
+        teach_lines.append(f"**{theme}.** {text}")
+    elif text:
+        teach_lines.append(text)
+
+svc_by_cat: dict[str, list[tuple[int, str]]] = {}
+svc_reviewer: list[str] = []
+for r in service:
+    cat = r.get("category") or "Other"
+    item = r.get("item") or ""
+    years = r.get("years") or ""
+    url = (r.get("url") or "").strip()
+    try:
+        rank = int((r.get("rank") or "9").strip() or "9")
+    except ValueError:
+        rank = 9
+    # Reviewer lists stay plain text (no org linkify — avoids odd partial links)
+    if cat == "Journals" and rank == 3:
+        line = item
+        if years:
+            line = f"{line} ({years})"
+        svc_reviewer.append(line)
+        continue
+    item_l = md_link(item, url) if url else linkify(item, ORG_LINKS)
+    if cat == "Journals" and rank == 2 and not item_l.lower().startswith("associate"):
+        line = f"Editorial board: {item_l}"
+    else:
+        line = item_l
+    if years:
+        line = f"{line} ({years})"
+    svc_by_cat.setdefault(cat, []).append((rank, line))
+
+phd_bits = []
+for r in phd:
+    name = (r.get("name") or "").strip()
+    if not name:
+        continue
+    placement = (r.get("placement") or "").strip()
+    phd_bits.append(f"{name} ({placement})" if placement else name)
+phd_para = "PhDs advised: " + "; ".join(phd_bits) + "."
+
+extra_map = {r.get("type"): r.get("text") for r in extra}
+```
+
+```{python}
+#| echo: false
+#| output: asis
+addr = "E308 Reichpietschufer 50, 10785 Berlin, Germany"
+mail = "[macartan.humphreys@wzb.eu](mailto:macartan.humphreys@wzb.eu)"
+web = "[https://macartan.github.io](https://macartan.github.io)"
+if IS_TYPST:
+    # Date lives in the page footer for PDF; center the contact block only.
+    print("#align(center)[")
+    print(f"{addr} \\")
+    print(f"{mail} · {web}")
+    print("]")
+    print()
+else:
+    print("::: {.cv-contact}")
+    print(f"{addr}  ")
+    print(f"{mail} · {web}")
+    print("")
+    print(TODAY)
+    print(":::")
+```
+
+## Professional positions
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"Positions ({len(pos_lines)})", item_block(pos_lines)))
+```
+
+## Education
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"Education ({len(edu_lines)})", item_block(edu_lines)))
+```
+
+## Awards and distinctions
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"Prizes and fellowships ({len(aw_prize)})", item_block([award_line(r) for r in aw_prize])))
+print(fold_md(f"Grants ({len(aw_grant)})", item_block([award_line(r) for r in aw_grant])))
+```
+
+## Writing and research
+
+### Books
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"Books ({len(books)})", numbered_pubs(books, "book")))
+```
+
+### Articles
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"Peer-reviewed articles ({len(articles)})", numbered_pubs(articles, "article")))
+```
+
+### Book chapters
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"Chapters ({len(chapters)})", numbered_pubs(chapters, "chapter")))
+```
+
+### Other publications
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"Grey literature and reviews ({len(other)})", numbered_pubs(other, "other")))
+```
+
+## Software
+
+```{python}
+#| echo: false
+#| output: asis
+chunks = [fold_md(f"Current ({len(soft_current)})", item_block(soft_current))]
+if soft_previous:
+    chunks.append(fold_md(f"Previous ({len(soft_previous)})", item_block(soft_previous)))
+print("\n".join(chunks))
+```
+
+## Professional activities
+
+```{python}
+#| echo: false
+#| output: asis
+chunks = []
+for cat in SVC_ORDER:
+    rows = svc_by_cat.get(cat, [])
+    if cat == "Journals":
+        rows = sorted(rows, key=lambda x: (x[0], x[1]))
+        lines = [x[1] for x in rows]
+        body_parts = []
+        if lines:
+            body_parts.append(item_block(lines))
+        if svc_reviewer:
+            body_parts.append(fold_md(f"Reviewer ({len(svc_reviewer)})", item_block(svc_reviewer)))
+        if not body_parts:
+            continue
+        n = len(lines) + len(svc_reviewer)
+        chunks.append(fold_md(f"{cat} ({n})", "\n\n".join(body_parts)))
+        continue
+    if not rows:
+        continue
+    rows = sorted(rows, key=lambda x: (x[0], x[1]))
+    lines = [x[1] for x in rows]
+    chunks.append(fold_md(f"{cat} ({len(lines)})", item_block(lines)))
+for cat, rows in svc_by_cat.items():
+    if cat in SVC_ORDER:
+        continue
+    rows = sorted(rows, key=lambda x: (x[0], x[1]))
+    lines = [x[1] for x in rows]
+    chunks.append(fold_md(f"{cat} ({len(lines)})", item_block(lines)))
+print("\n".join(chunks))
+```
+
+## Teaching
+
+Materials and syllabi: [macartan.github.io/teaching](https://macartan.github.io/teaching/).
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"Courses and workshops ({len(teach_lines)})", item_block(teach_lines)))
+```
+
+## PhDs advised
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"PhDs advised ({len(phd_bits)})", phd_para))
+```
+
+## Public presentations
+
+```{python}
+#| echo: false
+#| output: asis
+print(fold_md(f"Seminars and conferences ({len(pres_bits)})", pres_para))
+```
+
+## Other
+
+```{python}
+#| echo: false
+#| output: asis
+bits = []
+if extra_map.get("languages"):
+    bits.append(f"**Languages.** {extra_map['languages']}")
+if extra_map.get("fieldwork"):
+    bits.append(f"**Field research.** {extra_map['fieldwork']}")
+print("\n\n".join(bits))
+```

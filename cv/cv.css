@@ -1,0 +1,9 @@
+﻿body { max-width: 900px; margin: 1.5rem auto; }
+h1.title { font-size: 1.8rem; margin-bottom: 0.2rem; }
+.subtitle { color: #444; margin-bottom: 1.2rem; }
+.cv-contact { text-align: center; margin: 0.4rem 0 1.4rem; color: #333; }
+details { margin: 0.6rem 0 1rem; }
+details > summary { cursor: pointer; font-weight: 600; }
+.cv-item { margin: 0.35rem 0; }
+a, a:visited { color: #c45c14; text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: #a04810; }

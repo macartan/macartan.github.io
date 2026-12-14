@@ -1,0 +1,9 @@
+/.quarto/
+/cv_files/
+/**/*.quarto_ipynb
+/__pycache__/
+/_tmp*
+/_check*
+**/*.pyc
+
+**/*.quarto_ipynb
