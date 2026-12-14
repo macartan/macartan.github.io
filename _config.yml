@@ -8,7 +8,8 @@ middle_name:
 last_name: Humphreys
 email: macartan.humphreys@wzb.eu
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Macartan Humphreys
+  Political scientist at WZB Berlin working on political economy of development,
+  field experiments, causal inference, and research design.
 footer_text: >
   by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
 keywords: political-science, macartan-humphreys, international-development, wzb, humboldt, tcd  # add your own keywords or leave empty
@@ -57,9 +58,10 @@ max_width: 800px
 # Open Graph & Schema.org
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+# Absolute URL required (metadata.html does not prepend site.url)
+og_image: https://macartan.github.io/assets/img/prof_pic.jpg
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -97,7 +99,10 @@ contact_note: >
   Reichpietschufer 50, D-10785 Berlin, Germany
 
 google_analytics:  # your google-analytics ID (format: UA-XXXXXXXXX)
-google_site_verification:  # your google-site-verification ID (Google Search Console)
+# Google Search Console: paste the verification token below, then set
+# enable_google_verification: true (near the bottom of this file).
+# Do not invent a placeholder ID — leave blank until you have the real code.
+google_site_verification: ZTxBaufFBHWmgEcxIcQsA1lTp_UmGI6zISw5oINPB3A
 bing_site_verification:  # out your bing-site-verification ID (Bing Webmaster)
 panelbear_analytics:  # panelbear analytics site ID (format: XXXXXXXXX)
 
@@ -191,9 +196,40 @@ plugins:
   - jekyll-toc
 
 # Sitemap settings
+# Keep intentional writing/PDF destinations reachable; only drop sitemap noise.
+# (Exclusion from sitemap does not remove files from the built site.)
 defaults:
   - scope:
-      path: "assets/**/*.*"
+      path: "assets"
+    values:
+      sitemap: false
+  - scope:
+      path: "code"
+    values:
+      sitemap: false
+  - scope:
+      path: "slides"
+    values:
+      sitemap: false
+  - scope:
+      path: "files"
+    values:
+      sitemap: false
+  # Duplicate pandoc HTML dumps under _pages/teaching (canonical .md pages remain)
+  - scope:
+      path: "_pages/teaching/ds_hu_2023.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "_pages/teaching/how_to.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "_pages/teaching/slides.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "_pages/teaching/teaching.html"
     values:
       sitemap: false
 
@@ -309,7 +345,7 @@ jekyll-diagrams:
 
 enable_google_analytics:    false  # enables google analytics
 enable_panelbear_analytics: false  # enables panelbear analytics
-enable_google_verification: false  # enables google site verification
+enable_google_verification: true  # set true only after pasting google_site_verification above
 enable_bing_verification:   false  # enables bing site verification
 enable_masonry:             true   # enables automatic project cards arangement
 enable_math:                true   # enables math typesetting (uses MathJax)

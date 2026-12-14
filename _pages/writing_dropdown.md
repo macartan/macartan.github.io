@@ -4,6 +4,7 @@ title: research
 nav: true
 nav_order: 2
 dropdown: true
+sitemap: false
 children: 
     - title: all writing
       permalink: /writing/by_year

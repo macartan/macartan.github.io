@@ -1,0 +1,27 @@
+# Macartan Humphreys
+
+Political scientist at WZB Berlin Social Science Center (Institutions and Political Inequality). Research on political economy of development, field experiments, ethnic politics, causal inference, and research design. Honorary professor at Humboldt University Berlin and Trinity College Dublin.
+
+## Site map
+
+- Home: https://macartan.github.io/
+- Articles: https://macartan.github.io/writing/articles/
+- Writing by topic: https://macartan.github.io/writing/by_topic/
+- Writing by year: https://macartan.github.io/writing/by_year/
+- Working papers: https://macartan.github.io/writing/working_papers/
+- Books: https://macartan.github.io/writing/books/
+- About / bio / CV: https://macartan.github.io/about/
+
+## Profiles
+
+- ORCID: https://orcid.org/0000-0001-7029-2326
+- Google Scholar: https://scholar.google.com/citations?user=NGNhTDoAAAAJ
+- GitHub: https://github.com/macartan
+
+## Selected books
+
+- Research Design in the Social Sciences (Blair, Coppock, Humphreys; Princeton, 2023)
+- Integrated Inferences (Humphreys & Jacobs; Cambridge, 2023)
+- Political Games (Norton, 2016)
+- Coethnicity (Habyarimana, Humphreys, Posner, Weinstein; Russell Sage, 2009)
+- Escaping the Resource Curse (Humphreys, Sachs, Stiglitz; Columbia, 2007)

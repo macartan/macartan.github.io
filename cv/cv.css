@@ -3,32 +3,37 @@ h1.title { font-size: 1.8rem; margin-bottom: 0.2rem; }
 .subtitle { color: #444; margin-bottom: 1.2rem; }
 .cv-contact { text-align: center; margin: 0.4rem 0 1.4rem; color: #333; }
 
-/* Match summary ▸ width + gap so fold body lines up under header text */
-:root { --cv-marker: calc(1em + 0.25rem); }
+/* Fixed gutter: disclosure triangle + gap. Body and summary *text*
+   share the same left edge (past the triangle) at every nest level. */
+:root { --cv-fold-gutter: 1.25rem; }
 
 /* Fallback if any bare headings remain */
 h2 { font-size: 1.25rem; margin-top: 1.6rem; margin-bottom: 0.5rem; color: #3a5a7c; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; }
-h3 { font-size: 0.98rem; margin-top: 0.75rem; margin-left: var(--cv-marker); color: #666; font-weight: 500; }
+h3 { font-size: 0.98rem; margin-top: 0.75rem; margin-left: var(--cv-fold-gutter); color: #666; font-weight: 500; }
 
-details { margin: 0.35rem 0; }
+details {
+  margin: 0.35rem 0;
+  /* Content (and nested folds) start where summary label text starts */
+  padding-left: var(--cv-fold-gutter);
+}
 details > summary {
   cursor: pointer;
   list-style: none;
+  /* Pull summary back so the ▸ sits in the gutter; label text
+     aligns with the padded body below */
+  margin-left: calc(-1 * var(--cv-fold-gutter));
 }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::before {
   content: "▸";
   display: inline-block;
-  width: 1em;
+  box-sizing: border-box;
+  width: var(--cv-fold-gutter);
+  padding-right: 0.25rem;
   color: #666;
-  margin-right: 0.25rem;
+  text-align: left;
 }
 details[open] > summary::before { content: "▾"; }
-
-/* Body / nested folds: align with header text (past the triangle) */
-details > :not(summary) {
-  margin-left: var(--cv-marker);
-}
 
 /* Top-level folds: blue section heads */
 details.cv-fold-h2 {

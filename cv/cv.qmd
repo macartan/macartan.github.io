@@ -286,7 +286,6 @@ education = read_csv("education.csv")
 awards = read_csv("awards.csv")
 software = read_csv("software.csv")
 presentations = read_csv("presentations.csv")
-presentation_talks = read_csv("presentation_talks.csv")
 teaching = read_csv("teaching.csv")
 service = read_csv("service.csv")
 phd = read_csv("phd.csv")
@@ -392,32 +391,24 @@ def soft_line(r: dict) -> str:
 soft_current = [soft_line(r) for r in software if (r.get("status") or "current").strip().lower() != "previous"]
 soft_previous = [soft_line(r) for r in software if (r.get("status") or "").strip().lower() == "previous"]
 
-def talk_line(r: dict) -> str:
-    year = (r.get("year") or "").strip()
-    title = (r.get("title") or "").strip()
-    venue = (r.get("venue") or "").strip()
-    url = (r.get("url") or "").strip()
-    year_md = md_link(year, url) if url else year
-    line = f"{year_md} {title}".strip()
-    if venue:
-        line += f", {venue}"
-    return line
-
-talk_rows = sorted(
-    presentation_talks,
-    key=lambda r: (year_key(r.get("year") or ""), r.get("title") or ""),
-    reverse=True,
-)
-talk_lines = [talk_line(r) for r in talk_rows]
+def count_presentation_years(years: str) -> int:
+    """Count venue×year talks; keynote notes do not add extra counts."""
+    parts = [p.strip() for p in (years or "").split(",") if p.strip()]
+    n = 0
+    for part in parts:
+        ys = re.findall(r"\b(?:19|20)\d{2}\b", part)
+        n += len(ys) if ys else 1
+    return n
 
 pres_bits = []
+n_presentations = 0
 for r in presentations:
     venue = r.get("venue") or ""
     years = r.get("years") or ""
     label = f"{venue} ({years})" if years else venue
     pres_bits.append(label)
-pres_venues = "Presentations at conferences and seminars including " + "; ".join(pres_bits) + "."
-pres_body = item_block(talk_lines) + "\n\n" + pres_venues
+    n_presentations += count_presentation_years(years)
+pres_body = "Presentations at conferences and seminars including " + "; ".join(pres_bits) + "."
 
 teach_lines = []
 for r in teaching:
@@ -558,7 +549,7 @@ for cat, rows in svc_by_cat.items():
 teach_intro = "Materials and syllabi: [macartan.github.io/teaching](https://macartan.github.io/teaching/).\n\n"
 act_subs.append(fold_md(f"Teaching ({len(teach_lines)})", teach_intro + item_block(teach_lines)))
 act_subs.append(fold_md(f"PhDs advised ({len(phd_bits)})", phd_para))
-act_subs.append(fold_md(f"Public presentations ({len(talk_lines)})", pres_body))
+act_subs.append(fold_md(f"Public presentations ({n_presentations})", pres_body))
 print(fold_md("Professional activities", "\n".join(act_subs), level="h2"))
 
 other_subs = []

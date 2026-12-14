@@ -2,7 +2,7 @@
 layout: page
 permalink: /writing/by_topic/
 title: topics
-description:
+description: Publications by Macartan Humphreys grouped by topic—development, methods, formal theory, experiments, health, political violence, and identity politics.
 nav: false
 nav_order: 1
 topics:

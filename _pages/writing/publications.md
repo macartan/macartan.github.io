@@ -2,18 +2,14 @@
 layout: page
 permalink: /writing/by_year/
 title: all writing
-description:
-years: [forthcoming, 2026,2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2003]
+description: Complete chronological list of publications and working papers by Macartan Humphreys, grouped by year.
 nav: FALSE
 nav_order: 7
 ---
 
-<!-- _pages/publications.md -->
+<!-- Years grouped from papers.bib via jekyll-scholar (no hardcoded year list). -->
 <div class="publications">
 
-{%- for y in page.years %}
-  <h2 class="year">{{y}}</h2>
-  {% bibliography -f papers -q @*[year={{y}}]* %}
-{% endfor %}
+{% bibliography -f papers --group_by year --group_order descending %}
 
 </div>

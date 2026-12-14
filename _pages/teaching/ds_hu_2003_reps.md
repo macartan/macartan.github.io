@@ -1,5 +1,6 @@
 ---
 title: "Development strategies: replication starter kits"
+sitemap: false
 output: 
   html_document:
     code_folding: hide

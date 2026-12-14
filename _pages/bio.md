@@ -2,7 +2,7 @@
 layout: page
 permalink: /about/
 title: about
-description: Bio, CV, Profile
+description: Biography of Macartan Humphreys—political scientist at WZB Berlin (Institutions and Political Inequality), honorary professor at Humboldt and Trinity College Dublin; research on development, ethnic politics, and causal inference. CV and profile photo.
 nav: true
 nav_order: 8
 ---
@@ -32,7 +32,7 @@ Recent work has appeared in the <em>American Political Science Review</em>, <em>
   <li><strong>Director</strong>, <a href="https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality">Institutions and Political Inequality Research Group</a>, <a href="https://www.wzb.eu/en">WZB Berlin Social Science Center</a></li>
   <li><strong>Honorary Professor</strong>, <a href="https://agnes.hu-berlin.de/lupo/rds?state=verpublish&amp;status=init&amp;vmfile=no&amp;moduleCall=webInfo&amp;publishConfFile=webInfoPerson&amp;publishSubDir=personal&amp;keep=y&amp;purge=y&amp;personal.pid=32460">Humboldt University Berlin</a></li>
   <li><strong>Honorary Professor</strong>, <a href="https://people.tcd.ie/Profile?Username=MAHUMPHR">Trinity College Dublin</a></li>
-  <li>Secretary of the <a href="http://epssnet.org">European Political Science Society</a> and associate editor of the <a href="https://apsanet.org/publications/journals/american-political-science-review/about-the-editors/">American Political Science Review</a></li>
+  <li>Secretary of the <a href="https://epssnet.org/">European Political Science Society</a> and associate editor of the <a href="https://apsanet.org/publications/journals/american-political-science-review/about-the-editors/">American Political Science Review</a></li>
   <li>Former <strong>Trudeau Fellow</strong>, <strong>Harvard Academy Scholar</strong>, and Professor, Columbia University (2003–2023).</li>
 </ul>
 
