@@ -9,13 +9,14 @@ nav_order: 4
 * [Reflections on the state of Replication](../slides/replication_2026.html) (EPSS, 2026)
 
 * [EGAP short course: Experimental design (EN / FR)](https://egap.github.io/learningdays-resources/abidjan_2026/index.html) (EGAP learning days, Abidjan, 2026)
-* Replication and code links for published papers are on each entry under [articles](/writing/articles/) (Code button)
 
 * [Human shields](../slides/humanshields_2026.html) (EUI, NYU-AD, 2026)
 
 * [Polmeth keynote on survey experimentation](../slides/polmeth_europe_2026.html) (TCD, 2026)
 
-* [Community Driven Reconstruction in Lebanon](../slides/lebanon_2026.html) (ISMT, 2026)
+* [Community Driven Reconstruction in Lebanon](../slides/lebanon_2026.html) (ESMT, 2026)
+
+* [Trauma and conflict risks](../slides/trauma_2026.html) (Hertie, 2026)
 
 * [Course: Experimental design and causal inference](https://macartan.github.io/ci/) (Humboldt, 2026)
 
@@ -33,7 +34,7 @@ nav_order: 4
 
 * [Humanitarian evaluation and learning ](../slides/2020312_humphreys_wfp.html) (WFP, 2023)
 
-* Sierra Leone study on recruitment and incentives [EUI, 2023](../slides/20231130_sl_cahw.html); [RWI 2024](../slides/202410_RWI.html); [Basil 2026](../slides/CAHW.html)
+* Sierra Leone study on recruitment and incentives [EUI, 2023](../slides/20231130_sl_cahw.html); [RWI 2024](../slides/202410_RWI.html); [Basel 2026](../slides/CAHW.html)
 
 * [Crises and Contestations of the Liberal Script](../slides/2024_crises.html) (2024, FU)
 

@@ -119,14 +119,22 @@ def linkify(text: str, mapping: list[tuple[str, str]]) -> str:
         out = re.sub(re.escape(phrase), lambda m: md_link(phrase, url), out, count=1)
     return out
 
+TCD_POLSCI_URL = "https://www.tcd.ie/political-science/"
+TCD_ECON_URL = "https://people.tcd.ie/Profile?Username=MAHUMPHR"
+ENDA_URL = "https://endatiersmonde.org/"
+
 ORG_LINKS = [
     ("Institutions and Political Inequality", "https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality"),
     ("IPI unit", "https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality"),
     ("WZB Berlin Social Science Center", "http://www.wzb.eu"),
-    ("Trinity College Dublin", "https://www.tcd.ie/political-science/"),
+    # TCD honorary roles use distinct URLs (see positions loop); keep polsci as fallback.
+    ("Trinity College Dublin", TCD_POLSCI_URL),
     ("Columbia University", "https://polisci.columbia.edu/"),
     ("Humboldt University", "https://www.sowi.hu-berlin.de/de/lehrbereiche"),
     ("Harvard Academy for International and Area Studies", "https://academy.wcfia.harvard.edu/"),
+    ("ENDA Tiers Monde", ENDA_URL),
+    ("ENDA Morocco", ENDA_URL),
+    ("ENDA Dakar", ENDA_URL),
     ("European Political Science Society (EPSS)", "https://epssnet.org/"),
     ("Evidence on Governance and Politics (EGAP)", "https://egap.org/"),
     ("German Economics Association Research Group on Development Economics", "https://entwicklungsoekonomischer-ausschuss.de/ueber/subpage1/?lang=en"),
@@ -141,6 +149,12 @@ ORG_LINKS = [
 
 # Education: link institutions except Trinity (requested)
 ORG_LINKS_EDU = [x for x in ORG_LINKS if x[0] != "Trinity College Dublin"]
+
+def tcd_url_for_title(title: str) -> str:
+    """Distinct TCD links: Economics → people finder; Political Science → department."""
+    if re.search(r"(?i)\beconomics\b", title or ""):
+        return TCD_ECON_URL
+    return TCD_POLSCI_URL
 
 def pub_primary_url(e: dict) -> str:
     if e.get("html"):
@@ -197,7 +211,7 @@ def format_pub(e: dict, kind: str, n: int) -> str:
         if bits:
             parts.append(". ".join(str(x) for x in bits))
     elif kind == "other":
-        bits = [x for x in [venue, note, year] if x]
+        bits = [x for x in [venue, pages, note, year] if x]
         if bits:
             parts.append(". ".join(str(x) for x in bits))
     else:
@@ -237,11 +251,13 @@ def numbered_pubs(entries: list[dict], kind: str) -> str:
 entries = parse_bib(BIB)
 by_key = {e["key"]: e for e in entries}
 
+other_rows = read_csv("other.csv")
+other_keys = {row["bibkey"] for row in other_rows}
+
 books = [e for e in entries if e["type"] == "book"]
-articles = [e for e in entries if e["type"] == "article"]
+articles = [e for e in entries if e["type"] == "article" and e["key"] not in other_keys]
 chapters = [e for e in entries if e["type"] == "incollection" and e["key"] not in CHAPTER_OFF]
 
-other_rows = read_csv("other.csv")
 other = []
 for row in other_rows:
     e = by_key.get(row["bibkey"])
@@ -270,6 +286,7 @@ education = read_csv("education.csv")
 awards = read_csv("awards.csv")
 software = read_csv("software.csv")
 presentations = read_csv("presentations.csv")
+presentation_talks = read_csv("presentation_talks.csv")
 teaching = read_csv("teaching.csv")
 service = read_csv("service.csv")
 phd = read_csv("phd.csv")
@@ -308,8 +325,14 @@ for r in positions:
         org_mapping = [x for x in ORG_LINKS if x[0] != "Columbia University"]
     else:
         org_mapping = ORG_LINKS
+    # Drop generic TCD mapping when linking org so Economics can use people-finder.
+    if "Trinity College Dublin" in org:
+        org_mapping = [x for x in org_mapping if x[0] != "Trinity College Dublin"]
     title_l = linkify(title, org_mapping)
-    org_l = linkify(org, org_mapping)
+    if "Trinity College Dublin" in org:
+        org_l = md_link(org, tcd_url_for_title(title))
+    else:
+        org_l = linkify(org, org_mapping)
     if "Columbia University" in org or "Columbia University" in title:
         columbia_linked = True
     if years:
@@ -319,7 +342,7 @@ for r in positions:
     if loc:
         line += f" ({loc})"
     if note:
-        line += f". {note}"
+        line += f". {linkify(note, org_mapping)}"
     (pos_current if in_current else pos_previous).append(line)
 
 edu_lines = []
@@ -331,7 +354,9 @@ for r in education:
     inst_l = linkify(inst, ORG_LINKS_EDU)
     line = f"**{year}** {degree}, {inst_l}"
     if note:
-        line += f". {note}"
+        # Parenthetical / markdown-link notes sit flush (e.g. (dissertation))
+        sep = " " if note.lstrip().startswith(("[", "(")) else ". "
+        line += f"{sep}{note}"
     edu_lines.append(line)
 
 aw_prize = [r for r in awards if (r.get("type") or "").strip().lower() == "prize"]
@@ -367,17 +392,32 @@ def soft_line(r: dict) -> str:
 soft_current = [soft_line(r) for r in software if (r.get("status") or "current").strip().lower() != "previous"]
 soft_previous = [soft_line(r) for r in software if (r.get("status") or "").strip().lower() == "previous"]
 
+def talk_line(r: dict) -> str:
+    year = (r.get("year") or "").strip()
+    title = (r.get("title") or "").strip()
+    venue = (r.get("venue") or "").strip()
+    url = (r.get("url") or "").strip()
+    year_md = md_link(year, url) if url else year
+    line = f"{year_md} {title}".strip()
+    if venue:
+        line += f", {venue}"
+    return line
+
+talk_rows = sorted(
+    presentation_talks,
+    key=lambda r: (year_key(r.get("year") or ""), r.get("title") or ""),
+    reverse=True,
+)
+talk_lines = [talk_line(r) for r in talk_rows]
+
 pres_bits = []
 for r in presentations:
     venue = r.get("venue") or ""
     years = r.get("years") or ""
-    url = (r.get("url") or "").strip()
     label = f"{venue} ({years})" if years else venue
-    if url:
-        pres_bits.append(md_link(label, url))
-    else:
-        pres_bits.append(label)
-pres_para = "Presentations at conferences and seminars including " + "; ".join(pres_bits) + "."
+    pres_bits.append(label)
+pres_venues = "Presentations at conferences and seminars including " + "; ".join(pres_bits) + "."
+pres_body = item_block(talk_lines) + "\n\n" + pres_venues
 
 teach_lines = []
 for r in teaching:
@@ -479,7 +519,7 @@ write_subs = [
     fold_md(f"Books ({len(books)})", numbered_pubs(books, "book")),
     fold_md(f"Peer-reviewed articles ({len(articles)})", numbered_pubs(articles, "article")),
     fold_md(f"Book chapters ({len(chapters)})", numbered_pubs(chapters, "chapter")),
-    fold_md(f"Grey literature and reviews ({len(other)})", numbered_pubs(other, "other")),
+    fold_md(f"Other publications ({len(other)})", numbered_pubs(other, "other")),
 ]
 print(fold_md("Writing and research", "\n".join(write_subs), level="h2"))
 
@@ -518,7 +558,7 @@ for cat, rows in svc_by_cat.items():
 teach_intro = "Materials and syllabi: [macartan.github.io/teaching](https://macartan.github.io/teaching/).\n\n"
 act_subs.append(fold_md(f"Teaching ({len(teach_lines)})", teach_intro + item_block(teach_lines)))
 act_subs.append(fold_md(f"PhDs advised ({len(phd_bits)})", phd_para))
-act_subs.append(fold_md(f"Public presentations ({len(pres_bits)})", pres_para))
+act_subs.append(fold_md(f"Public presentations ({len(talk_lines)})", pres_body))
 print(fold_md("Professional activities", "\n".join(act_subs), level="h2"))
 
 other_subs = []

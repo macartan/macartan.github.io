@@ -340,6 +340,25 @@ a.box.box-link {
     font-size: 1.05rem;
   }
 
+  /* Transparent WZB marks: home = abbr+dots; inner = dots only */
+  .wzb-logo {
+    height: auto;
+    width: auto;
+    max-height: 2.1rem;
+    vertical-align: middle;
+  }
+  .wzb-logo-home {
+    max-height: 2.4rem;
+    max-width: 12rem;
+    width: auto;
+  }
+  .wzb-logo-inner {
+    max-height: 1.6rem;
+    max-width: 4.5rem;
+    width: auto;
+    margin-right: 0.5rem;
+  }
+
   .nav-link {
     font-size: 0.95rem;
     padding-top: 0.35rem;
@@ -709,16 +728,19 @@ footer.sticky-bottom {
       .abbr {
         height: 2rem;
         margin-bottom: 0.5rem;
-        abbr {
+        // Outline venue badges; !important beats MDB .badge { color: #fff }
+        abbr,
+        abbr.badge {
           display: inline-block;
-          background-color: transparent;
+          background-color: transparent !important;
           border: 1px solid var(--global-theme-color);
-          color: var(--global-theme-color);
+          color: var(--global-theme-color) !important;
           padding-left: 0.65rem;
           padding-right: 0.65rem;
           font-size: 0.85rem;
+          font-weight: 500;
           a {
-            color: var(--global-theme-color);
+            color: var(--global-theme-color) !important;
             &:hover {
               text-decoration: none;
             }

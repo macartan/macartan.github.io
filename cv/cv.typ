@@ -319,7 +319,7 @@ Honorary Professor (Social Science), #link("https://www.sowi.hu-berlin.de/de/leh
 
 Honorary Professor (Political Science), #link("https://www.tcd.ie/political-science/")[Trinity College Dublin] (Dublin)
 
-Honorary Professor (Economics), #link("https://www.tcd.ie/political-science/")[Trinity College Dublin] (Dublin)
+Honorary Professor (Economics), #link("https://people.tcd.ie/Profile?Username=MAHUMPHR")[Trinity College Dublin] (Dublin)
 
 == Previous (6)
 <previous-6>
@@ -333,13 +333,13 @@ Honorary Professor (Economics), #link("https://www.tcd.ie/political-science/")[T
 
 #strong[2000--2001] Research Fellow, Harvard Center for International Development (Cambridge, MA)
 
-#strong[1994--2002] Various positions and consultancies, ENDA Tiers Monde; ENDA Morocco; World Bank; UNCTAD; Harvard School of Public Health (Senegal, Morocco, Ghana, USA). ENDA Dakar 1994--96; ENDA Morocco 1997; World Bank 1999; UNCTAD 2000; Harvard School of Public Health 2002
+#strong[1994--2002] Various positions and consultancies, #link("https://endatiersmonde.org/")[ENDA Tiers Monde]; #link("https://endatiersmonde.org/")[ENDA Morocco]; World Bank; UNCTAD; Harvard School of Public Health (Senegal, Morocco, Ghana, USA). #link("https://endatiersmonde.org/")[ENDA Dakar] 1994--96; #link("https://endatiersmonde.org/")[ENDA Morocco] 1997; World Bank 1999; UNCTAD 2000; Harvard School of Public Health 2002
 
-= Education (5)
-<education-5>
-#strong[2003] Ph.D.~in Government, Harvard University
+= Education
+<education>
+#strong[2003] Ph.D.~in Government, Harvard University (#link("https://macartan.github.io/assets/pdf/papers/2002_dissertation.pdf")[dissertation])
 
-#strong[2000] M.Phil. in Economics, Oxford University. Medley prize for best M.Phil. thesis
+#strong[2000] M.Phil. in Economics, Oxford University. Medley prize for best M.Phil. #link("https://macartan.github.io/assets/pdf/papers/2000_thesis.pdf")[thesis]
 
 #strong[1998] A.M. in Government, Harvard University
 
@@ -729,9 +729,49 @@ Materials and syllabi: #link("https://macartan.github.io/teaching/")[macartan.gi
 <phds-advised-28>
 PhDs advised: Kate Baldwin (Yale); Bernd Beber (NYU; RWI); Abhit Bhandari (Temple); Jasper Cooper (UCSD); Grant Gordon (IRC); Guy Grossman (U Penn); Anselm Hager (Humboldt); Patrice Howard (Social Impact); Salif Jaiteh (IDinsight); Sarah Khan (Yale; American); Jeff Krutz (MSU); Jordan Kyle (IFPRI); Carmen le Foulon (PCU, Chile); Thomas Leavitt (Harvard); Summer Lindsey (Rutgers); Eric Mvukiyehe (World Bank; Duke); Abiola Oyebanjo (Policy Innovation Center); Laura Paler (Pitt; American); Cyrus Samii (NYU); Alexandra Scacco (NYU; WZB); Kunaal Sharma (ETH); Neelanjan Sircar (Centre for Policy Research); Elizabeth Sperber (U Denver); Georgiy Syunyaev (Vanderbilt); Camille Strauss-Kahn; Anna Wilke (Wash U; NYU); Matthew Winters (UIUC); Peter van der Windt (NYU-AD).
 
-== Public presentations (74)
-<public-presentations-74>
-Presentations at conferences and seminars including The Africa Economics Research Consortium (Nairobi) (2001); APSA (2001, 2002, 2004, 2005, 2006, 2007, 2008, 2010, 2013, 2015, 2017, 2021, 2022); Arizona State University (2015); Bamberg (2017); Bocconi (2023); BYU (2014); Brown University (2009); Brookings (2016); Collège de France (2007); CUNY (2005); Concern (2009); DEval (2019); DFID (Nairobi, Kinshasa, and London) (2012, 2013, 2014, 2017, 2018, 2019); ECPR (Marburg) (2003); EUI (2022); Georgetown University (2007); Goodenough College (2013); Göttingen (2017); Gothenburg (2017); Harvard (African Studies) (2003); Harvard (PPE Seminar) (2002, 2015); Harvard (Political Violence Group) (2006); Harvard Academy (2009, 2014); Hebrew University (2013); Heidelberg University (2013, 2017); Hertie School of Governance, Berlin (2013, 2022); IDRC (Ottawa) (2001); The International Peace Academy (2004, 2005, 2006); The International Peace Institute (2009); The International Peace Research Institute (Oslo) (2001, 2004); International Rescue Committee, NY and DRC (2008, 2010, 2011, 2012); University of Cologne (2017); LMU Munich (2022); LSE (2010, 2012, 2025); Makerere University (2006); Nova Business School, Lisbon (2013); Oxford (CSAE) (2000, 2006, 2017 (keynote)); Oxford (Nuffield) (2000, 2005, 2006, 2009, 2013, 2018); MIT (2002, 2016); NYU (2004, 2006, 2008, 2009, 2010, 2012, 2024); Panthéon-Sorbonne University (2022); Princeton (2005, 2007, 2010, 2014, 2015); Princeton IAS (2015); Rice (2015, 2023); Rochester (2009); Rutgers (2011); SEEDEC (keynote) (2017); RWI (2025); Stanford (2003, 2007, 2009, 2012); SUNY (2010); TU Berlin (2013); #link("https://macartan.github.io/slides/tcd_2023.html")[Trinity College Dublin (2007, 2009, 2022, 2023, 2024)];; Universidad Javeriana (Bogotá) (2003); University of Benin (2020); University of British Columbia (2003, 2011, 2012); UC Berkeley (2012); UC Irvine (2002); UCLA (2002); UC San Diego (2013); UCL (2010, 2013, 2018); University of Konstanz (2015); University of Michigan (2015); University of Maryland (2011); University of Essex (2018); University of Toronto (2013); University of Washington (2012); University of Wisconsin (2016); Wageningen University (2009, 2013); Washington University (2004); WIDER (2022); World Bank (1999, 2009, 2010, 2013, 2014, 2015, 2017); #link("https://macartan.github.io/slides/2020312_humphreys_wfp.html")[World Food Programme (2020, 2023)];; WZB (2012, 2013, 2014, 2015, 2016, 2018, 2019, 2020, 2025); Yale (2003, 2005, 2006, 2008, 2009, 2021).
+== Public presentations (20)
+<public-presentations-20>
+#link("https://macartan.github.io/slides/lebanon_2026.html")[2026] Community Driven Reconstruction in Lebanon, ESMT
+
+#link("https://macartan.github.io/ci/")[2026] Course: Experimental design and causal inference, Humboldt
+
+#link("https://egap.github.io/learningdays-resources/abidjan_2026/index.html")[2026] EGAP short course: Experimental design (EN / FR), EGAP Learning Days, Abidjan
+
+#link("https://macartan.github.io/slides/humanshields_2026.html")[2026] Human shields, EUI; NYU-AD
+
+#link("https://macartan.github.io/slides/polmeth_europe_2026.html")[2026] Polmeth Europe keynote on survey experimentation, Polmeth Europe, TCD
+
+#link("https://macartan.github.io/slides/replication_2026.html")[2026] Reflections on the state of Replication, EPSS
+
+#link("https://integrated-inferences.github.io/short-course/")[2026] Short course: Causal models for qualitative inference and mixed methods, GESIS
+
+#link("https://macartan.github.io/slides/CAHW.html")[2026] Sierra Leone study on recruitment and incentives, University of Basel
+
+#link("https://macartan.github.io/slides/trauma_2026.html")[2026] Trauma and conflict risks, Hertie
+
+#link("https://macartan.github.io/slides/2025_sorting.html")[2025] School sorting, Bocconi
+
+#link("https://macartan.github.io/slides/2025_TIME_keynote.html")[2025] TIME keynote on the impact of development impact research, TCD
+
+#link("https://macartan.github.io/slides/2024_crises.html")[2024] Crises and Contestations of the Liberal Script, FU Berlin
+
+#link("https://macartan.github.io/slides/202402_fhk.html")[2024] Intersectional discrimination
+
+#link("https://macartan.github.io/slides/2024_standards.html")[2024] Research integrity
+
+#link("https://macartan.github.io/slides/202410_RWI.html")[2024] Sierra Leone study on recruitment and incentives, RWI
+
+#link("https://macartan.github.io/slides/ipi_2024.html")[2024] WZB-IPI overview, WZB
+
+#link("https://macartan.github.io/slides/2020312_humphreys_wfp.html")[2023] Humanitarian evaluation and learning, WFP
+
+#link("https://macartan.github.io/slides/tcd_2023.html")[2023] Projects overview, TCD
+
+#link("https://macartan.github.io/slides/20231130_sl_cahw.html")[2023] Sierra Leone study on recruitment and incentives, EUI
+
+#link("https://macartan.github.io/slides/20231110_corona.html")[2023] Social science contributions to understanding Corona, WZB
+
+Presentations at conferences and seminars including The Africa Economics Research Consortium (Nairobi) (2001); APSA (2001, 2002, 2004, 2005, 2006, 2007, 2008, 2010, 2013, 2015, 2017, 2021, 2022); Arizona State University (2015); Bamberg (2017); Bocconi (2023, 2025); BYU (2014); Brown University (2009); Brookings (2016); Collège de France (2007); CUNY (2005); Concern (2009); DEval (2019); DFID (Nairobi, Kinshasa, and London) (2012, 2013, 2014, 2017, 2018, 2019); ECPR (Marburg) (2003); EGAP Learning Days (2014, 2015, 2017, 2026); EPSS (2026); ESMT (2026); EUI (2022, 2023, 2026); FU Berlin (2024); Georgetown University (2007); GESIS (2026); Goodenough College (2013); Göttingen (2017); Gothenburg (2017); Harvard (African Studies) (2003); Harvard (PPE Seminar) (2002, 2015); Harvard (Political Violence Group) (2006); Harvard Academy (2009, 2014); Hebrew University (2013); Heidelberg University (2013, 2017); Hertie School of Governance, Berlin (2013, 2022, 2026); Humboldt (2026); IDRC (Ottawa) (2001); The International Peace Academy (2004, 2005, 2006); The International Peace Institute (2009); The International Peace Research Institute (Oslo) (2001, 2004); International Rescue Committee, NY and DRC (2008, 2010, 2011, 2012); University of Cologne (2017); LMU Munich (2022); LSE (2010, 2012, 2025); Makerere University (2006); Nova Business School, Lisbon (2013); NYU-AD (2015, 2016, 2026); Oxford (CSAE) (2000, 2006, 2017 (keynote)); Oxford (Nuffield) (2000, 2005, 2006, 2009, 2013, 2018); MIT (2002, 2016); NYU (2004, 2006, 2008, 2009, 2010, 2012, 2024); Panthéon-Sorbonne University (2022); Polmeth Europe (2026 (keynote)); Princeton (2005, 2007, 2010, 2014, 2015); Princeton IAS (2015); Rice (2015, 2023); Rochester (2009); Rutgers (2011); SEEDEC (keynote) (2017); RWI (2024, 2025); Stanford (2003, 2007, 2009, 2012); SUNY (2010); TU Berlin (2013); Trinity College Dublin (2007, 2009, 2022, 2023, 2024, 2025, 2026); Universidad Javeriana (Bogotá) (2003); University of Basel (2026); University of Benin (2020); University of British Columbia (2003, 2011, 2012); UC Berkeley (2012); UC Irvine (2002); UCLA (2002); UC San Diego (2013); UCL (2010, 2013, 2018); University of Konstanz (2015); University of Michigan (2015); University of Maryland (2011); University of Essex (2018); University of Toronto (2013); University of Washington (2012); University of Wisconsin (2016); Wageningen University (2009, 2013); Washington University (2004); WIDER (2022); World Bank (1999, 2009, 2010, 2013, 2014, 2015, 2017); World Food Programme (2020, 2023); WZB (2012, 2013, 2014, 2015, 2016, 2018, 2019, 2020, 2023, 2024, 2025); Yale (2003, 2005, 2006, 2008, 2009, 2021).
 
 = Other
 <other>
