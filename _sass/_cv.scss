@@ -1,0 +1,140 @@
+/******************************************************************************
+ * About-page CV embed + link row
+ ******************************************************************************/
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+
+  a {
+    color: var(--global-text-color);
+    text-decoration: none;
+
+    i {
+      margin-right: 0.3rem;
+    }
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+
+  .about-links-sep {
+    color: var(--global-divider-color);
+    user-select: none;
+  }
+}
+
+.about-bio {
+  margin-bottom: 1.5rem;
+
+  > p {
+    margin-bottom: 0.35rem;
+  }
+
+  .about-bio-more {
+    margin: 0;
+
+    > summary {
+      cursor: pointer;
+      list-style: none;
+      color: var(--global-theme-color);
+      font-size: 0.95rem;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: none;
+      }
+    }
+
+    &[open] > summary::after {
+      content: " (less)";
+      font-weight: normal;
+    }
+
+    .about-bio-more-body {
+      display: block;
+      margin-top: 0.75rem;
+    }
+  }
+}
+
+.cv-embed {
+  margin-top: 1.5rem;
+  max-width: 900px;
+
+  .cv-contact {
+    text-align: center;
+    margin: 0.4rem 0 1.4rem;
+    color: var(--global-text-color);
+  }
+
+  details {
+    margin: 0.35rem 0;
+  }
+
+  details > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details > summary::before {
+    content: "▸";
+    display: inline-block;
+    width: 1em;
+    color: var(--global-text-color-light, #666);
+    margin-right: 0.25rem;
+  }
+
+  details[open] > summary::before {
+    content: "▾";
+  }
+
+  details.cv-fold-h2 {
+    margin: 0.85rem 0;
+  }
+
+  details.cv-fold-h2 > summary {
+    font-size: 1.35rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--global-divider-color);
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.35rem;
+  }
+
+  details.cv-fold-h2 details.cv-fold-h3 {
+    margin: 0.3rem 0 0.3rem 0.15rem;
+  }
+
+  details.cv-fold-h3 > summary {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .cv-item {
+    margin: 0.35rem 0;
+  }
+
+  a,
+  a:visited {
+    color: #c45c14;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  a:hover {
+    color: #a04810;
+  }
+}
