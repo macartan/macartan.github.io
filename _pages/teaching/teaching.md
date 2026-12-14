@@ -13,6 +13,10 @@ Recent teaching:
 * [Causal Inference and Experimental Design](https://macartan.github.io/ci/)
 * [Qualitative and Mixed Methods short course](https://integrated-inferences.github.io/short-course/)
 
+### Fishing / selective reporting demo
+
+A small [interactive app](https://macartan.shinyapps.io/fish/) illustrating how flexible analysis choices (“fishing”) can manufacture significant results. Related paper: Humphreys, Sanchez de la Sierra, and van der Windt on research registration ([Political Analysis](/writing/articles/)).
+
 ---
 
 Columbia 2003 - 2023; Humboldt 2023-

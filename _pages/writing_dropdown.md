@@ -1,6 +1,6 @@
 ---
 layout: page
-title: writing
+title: research
 nav: true
 nav_order: 2
 dropdown: true
@@ -18,4 +18,7 @@ children:
       permalink: /writing/working_papers
     - title: posts
       permalink:   https://macartan.github.io/blog/
+    - title: divider
+    - title: live projects
+      permalink: /writing/live_projects/
 ---

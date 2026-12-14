@@ -177,6 +177,20 @@
             <a href="{{ entry.replication | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Replication</a>
             {%- endif %}
           {%- endif %}
+          {%- if entry.brief %}
+            {% if entry.brief contains '://' -%}
+            <a href="{{ entry.brief }}" class="btn btn-sm z-depth-0" role="button">Brief</a>
+            {%- else -%}
+            <a href="{{ entry.brief | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Brief</a>
+            {%- endif %}
+          {%- endif %}
+          {%- if entry.aux %}
+            {% if entry.aux contains '://' -%}
+            <a href="{{ entry.aux }}" class="btn btn-sm z-depth-0" role="button">Aux</a>
+            {%- else -%}
+            <a href="{{ entry.aux | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Aux</a>
+            {%- endif %}
+          {%- endif %}
           {%- if entry.poster %}
             {% if entry.poster contains '://' -%}
             <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button">Poster</a>

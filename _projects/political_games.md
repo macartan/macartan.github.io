@@ -10,7 +10,7 @@ category: theory
 
 <ul>
  	<li><strong>text</strong>: segments available from <a href="https://wwnorton.com/books/9780393263336">Norton</a></li>
- 	<li><strong>code: </strong>see the accompanying <a href="https://github.com/macartan/hop">hop</a> package for graphing and solving game (<a href="https://macartan.github.io/hop/">guide</a>); see <a href="https://macartan.github.io/hop/endnotes.html">here</a> for code for endnotes</li>
+ 	<li><strong>code: </strong>see the accompanying <a href="https://github.com/macartan/hop">hop</a> package for graphing and solving games (<a href="https://macartan.github.io/hop/">guide</a>); see <a href="https://macartan.github.io/hop/endnotes.html">here</a> for code for endnotes. Listed under previous packages on the site — needs a radical reboot.</li>
 </ul>
 &nbsp;
 

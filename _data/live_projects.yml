@@ -1,0 +1,56 @@
+# Live / featured research projects (Research menu). Bibliography-like cards.
+- title: Nigeria migration calculus
+  collaborators: Bernd Beber, Alexandra Scacco, Pheliciah Mwachofi, Dean Yang
+  abstract: >
+    What drives people to make the dangerous journey across the Sahara?
+    Can the decision be explained by standard risk–benefit calculations?
+    Do campaigns communicating the risks of these trips change decisions of
+    potential migrants? A panel in Edo state with randomized risk information
+    unpacks the logics behind migration choices.
+  pap: https://www.socialscienceregistry.org/trials/8718
+  img: /assets/img/posts/benin.png
+  importance: 1
+
+- title: Electoral quotas and intersectional discrimination
+  collaborators: Jonah Foong, Kimuli Kasara
+  abstract: >
+    A lab-in-field experiment on leadership selection in Kenya (Busara, Nairobi).
+    Does discrimination on one identity dimension exacerbate discrimination on
+    another? We examine electoral quotas, information on candidate performance,
+    and discussion in diverse groups. We find discrimination against women and
+    outgroups, but little evidence of double-discrimination.
+  pap: https://osf.io/p95u7
+  img: /assets/img/posts/lab.jpg
+  importance: 2
+
+- title: Kampala Citizens' Charter
+  collaborators: Manuel Bosancianu, Grace-Edward Galabuzi, Ana Garcia-Hernandez
+  abstract: >
+    Citizen input to a service-delivery charter in Kampala, used to study
+    political inequality along input (participation), throughput (responsiveness),
+    and output (who decisions favor).
+  pap: https://osf.io/htnjz
+  report: /assets/pdf/projects/kampala_charter/20210317_report.pdf
+  img: /assets/img/posts/bodas.png
+  importance: 1
+
+- title: APRIES — meta-analysis of hidden-population prevalence studies
+  collaborators: UGA-APRIES network
+  abstract: >
+    Meta-analytic strategy for multi-country coordinated studies measuring the
+    prevalence of hidden populations (human trafficking), coordinated with
+    APRIES / UGA.
+  website: https://apries.uga.edu/prif/
+  img: /assets/img/posts/stacking.png
+  importance: 2
+
+- title: Correlates of Corona
+  collaborators: Miriam Golden, Alexandra Scacco, and colleagues
+  abstract: >
+    Observational work on socioeconomic predictors of Covid mortality, with
+    experimental stages aggregating disciplinary beliefs about causal logics
+    and strategies to connect patterns to mechanisms.
+  website: https://wzb-ipi.github.io/corona/
+  challenge: https://eos.wzb.eu/ipi/shiny-covid-crowdsourcing/
+  img: /assets/img/posts/stacking.png
+  importance: 2

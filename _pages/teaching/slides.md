@@ -9,6 +9,7 @@ nav_order: 4
 * [Reflections on the state of Replication](../slides/replication_2026.html) (EPSS, 2026)
 
 * [EGAP short course: Experimental design (EN / FR)](https://egap.github.io/learningdays-resources/abidjan_2026/index.html) (EGAP learning days, Abidjan, 2026)
+* Replication and code links for published papers are on each entry under [articles](/writing/articles/) (Code button)
 
 * [Human shields](../slides/humanshields_2026.html) (EUI, NYU-AD, 2026)
 

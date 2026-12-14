@@ -109,7 +109,7 @@ Many are previous CU. A number were students in this class not long ago!
 
 Some examples:
 
-* [https://macartan.github.io/projects/replications/](https://macartan.github.io/projects/replications/)
+* Replication / code links: [articles](https://macartan.github.io/writing/articles/) (Code button on each paper)
 * [https://wzb-ipi.github.io/vaccine_freedoms/](https://wzb-ipi.github.io/vaccine_freedoms/)
 
 

@@ -2,7 +2,7 @@
 layout: page
 title: projects
 permalink: /projects/
-nav: true
+nav: false
 nav_order: 4
 display_categories: [field projects, methods, theory]
 horizontal: false
