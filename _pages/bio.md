@@ -1,8 +1,7 @@
 ---
 layout: page
 permalink: /about/
-title: about
-description: Biography of Macartan Humphreys—political scientist at WZB Berlin (Institutions and Political Inequality), honorary professor at Humboldt and Trinity College Dublin; research on development, ethnic politics, and causal inference. CV and profile photo.
+title: bio | cv
 nav: true
 nav_order: 8
 ---

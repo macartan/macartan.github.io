@@ -18,7 +18,7 @@ format:
       x: 1.5cm
       y: 1.4cm
     fontsize: 9pt
-    section-numbering: "1.1"
+    section-numbering: ""
     metadata:
       title: ""
       subtitle: ""
@@ -48,10 +48,7 @@ from __future__ import annotations
 
 import csv
 import html
-import json
-import os
 import re
-import sys
 from datetime import date
 from pathlib import Path
 
@@ -65,32 +62,6 @@ PDF_BASE = "https://macartan.github.io/assets/pdf/"
 CHAPTER_OFF = {"nellis2019learning", "humphreys2007political"}
 SVC_ORDER = ["Journals", "Professional associations", "Committees", "Advisory boards"]
 TODAY = date.today().strftime("%d %B %Y")
-
-def _detect_typst() -> bool:
-    """Best-effort; dual content-visible blocks do not rely on this."""
-    if os.environ.get("CV_FORMAT", "").lower() == "typst":
-        return True
-    for key in ("QUARTO_PROJECT_OUTPUT_FORMAT", "QUARTO_RENDER_FORMAT"):
-        val = (os.environ.get(key) or "").lower()
-        if val in {"typst", "pdf"} or "typst" in val:
-            return True
-    try:
-        opts = json.loads(os.environ.get("QUARTO_JUPYTER_OPTIONS", "{}"))
-        ident = (opts.get("format") or {}).get("identifier") or {}
-        if ident.get("target-format") == "typst":
-            return True
-    except (json.JSONDecodeError, AttributeError, TypeError):
-        pass
-    env_bits = " ".join(
-        f"{k}={v}" for k, v in os.environ.items()
-        if any(s in k.upper() for s in ("QUARTO", "FORMAT", "TYPST"))
-    ).lower()
-    if "typst" in env_bits:
-        return True
-    return "typst" in " ".join(sys.argv).lower()
-
-IS_TYPST = _detect_typst()
-IS_HTML = not IS_TYPST
 
 def read_csv(name: str) -> list[dict]:
     with (DATA / name).open(encoding="utf-8-sig", newline="") as f:
@@ -185,7 +156,8 @@ def format_pub(e: dict, kind: str, n: int) -> str:
     note = e.get("note", "")
     title_url = pub_primary_url(e)
     title_md = md_link(f"*{title}*", title_url) if title_url else f"*{title}*"
-    parts = [f"**{n}**"]
+    # Period inside bold avoids Pandoc treating "N." as an ordered-list marker.
+    parts = [f"**{n}.**"]
     if authors:
         parts.append(authors)
     parts.append(title_md)
@@ -210,31 +182,15 @@ def format_pub(e: dict, kind: str, n: int) -> str:
         bits = [x for x in [publisher, note, year] if x]
         if bits:
             parts.append(". ".join(str(x) for x in bits))
-    elif kind == "other":
-        bits = [x for x in [venue, pages, note, year] if x]
-        if bits:
-            parts.append(". ".join(str(x) for x in bits))
     else:
         bits = [x for x in [venue, pages, note, year] if x]
         if bits:
             parts.append(". ".join(str(x) for x in bits))
-    body = ". ".join(parts) + "."
+    body = parts[0] + " " + ". ".join(parts[1:]) + "."
     extra = links_md(e)
     if extra:
         body = f"{body} {extra}"
     return body
-
-def fold_md(summary: str, body: str, open_: bool = False, level: str = "h3") -> str:
-    """Emit format-specific blocks (Quarto freeze is per-hash, not per-format)."""
-    prefix = "##" if level == "h2" else "###"
-    typst_part = f"{prefix} {summary}\n\n{body.strip()}\n"
-    op = " open" if open_ else ""
-    cls = "cv-fold-h2" if level == "h2" else "cv-fold-h3"
-    html_part = f'<details class="{cls}"{op}><summary>{esc(summary)}</summary>\n\n{body}\n\n</details>\n'
-    return (
-        f'::: {{.content-visible when-format="typst"}}\n\n{typst_part}\n:::\n\n'
-        f'::: {{.content-visible when-format="html"}}\n\n{html_part}\n:::\n\n'
-    )
 
 def item_block(lines: list[str]) -> str:
     return "\n\n".join(lines)
@@ -247,6 +203,24 @@ def numbered_pubs(entries: list[dict], kind: str) -> str:
     )
     n = len(ordered)
     return item_block([format_pub(e, kind, n - i) for i, e in enumerate(ordered)])
+
+def fold_html(summary: str, body: str, level: str = "h3", open_: bool = False) -> str:
+    op = " open" if open_ else ""
+    cls = "cv-fold-h2" if level == "h2" else "cv-fold-h3"
+    return f'<details class="{cls}"{op}><summary>{esc(summary)}</summary>\n\n{body}\n\n</details>\n'
+
+def fold_typst(summary: str, body: str, level: str = "h3", open_: bool = False) -> str:
+    prefix = "##" if level == "h2" else "###"
+    return f"{prefix} {summary}\n\n{body.strip()}\n"
+
+def emit_both(html_body: str, typst_body: str) -> None:
+    """One content-visible wrapper per format (never nest these)."""
+    print('::: {.content-visible when-format="html"}\n')
+    print(html_body)
+    print("\n:::\n")
+    print('::: {.content-visible when-format="typst"}\n')
+    print(typst_body)
+    print("\n:::\n")
 
 entries = parse_bib(BIB)
 by_key = {e["key"]: e for e in entries}
@@ -400,11 +374,12 @@ def count_presentation_years(years: str) -> int:
         n += len(ys) if ys else 1
     return n
 
+# One CSV: presentations.csv. Optional links live as markdown in venue/years cells.
 pres_bits = []
 n_presentations = 0
 for r in presentations:
-    venue = r.get("venue") or ""
-    years = r.get("years") or ""
+    venue = (r.get("venue") or "").strip()
+    years = (r.get("years") or "").strip()
     label = f"{venue} ({years})" if years else venue
     pres_bits.append(label)
     n_presentations += count_presentation_years(years)
@@ -491,72 +466,78 @@ print(":::")
 ```{python}
 #| echo: false
 #| output: asis
-# Top-level folds only; subsections nest inside and appear on first open.
-# Counts live on subsections when present (not duplicated on the parent head).
-pos_subs = [
-    fold_md(f"Current ({len(pos_current)})", item_block(pos_current)),
-    fold_md(f"Previous ({len(pos_previous)})", item_block(pos_previous)),
-]
-print(fold_md("Professional positions", "\n".join(pos_subs), level="h2"))
-print(fold_md(f"Education ({len(edu_lines)})", item_block(edu_lines), level="h2"))
-
-aw_subs = [
-    fold_md(f"Prizes and fellowships ({len(aw_prize)})", item_block([award_line(r) for r in aw_prize])),
-    fold_md(f"Grants ({len(aw_grant)})", item_block([award_line(r) for r in aw_grant])),
-]
-print(fold_md("Awards and distinctions", "\n".join(aw_subs), level="h2"))
-
-write_subs = [
-    fold_md(f"Books ({len(books)})", numbered_pubs(books, "book")),
-    fold_md(f"Peer-reviewed articles ({len(articles)})", numbered_pubs(articles, "article")),
-    fold_md(f"Book chapters ({len(chapters)})", numbered_pubs(chapters, "chapter")),
-    fold_md(f"Other publications ({len(other)})", numbered_pubs(other, "other")),
-]
-print(fold_md("Writing and research", "\n".join(write_subs), level="h2"))
-
-soft_subs = [fold_md(f"Current ({len(soft_current)})", item_block(soft_current))]
-if soft_previous:
-    soft_subs.append(fold_md(f"Previous ({len(soft_previous)})", item_block(soft_previous)))
-print(fold_md("Software", "\n".join(soft_subs), level="h2"))
-
-act_subs = []
-for cat in SVC_ORDER:
-    rows = svc_by_cat.get(cat, [])
-    if cat == "Journals":
-        rows = sorted(rows, key=lambda x: (x[0], x[1]))
-        lines = [x[1] for x in rows]
-        body_parts = []
-        if lines:
-            body_parts.append(item_block(lines))
-        if svc_reviewer:
-            body_parts.append(fold_md(f"Reviewer ({len(svc_reviewer)})", item_block(svc_reviewer)))
-        if not body_parts:
-            continue
-        n = len(lines) + len(svc_reviewer)
-        act_subs.append(fold_md(f"{cat} ({n})", "\n\n".join(body_parts)))
-        continue
-    if not rows:
-        continue
-    rows = sorted(rows, key=lambda x: (x[0], x[1]))
-    lines = [x[1] for x in rows]
-    act_subs.append(fold_md(f"{cat} ({len(lines)})", item_block(lines)))
-for cat, rows in svc_by_cat.items():
-    if cat in SVC_ORDER:
-        continue
-    rows = sorted(rows, key=lambda x: (x[0], x[1]))
-    lines = [x[1] for x in rows]
-    act_subs.append(fold_md(f"{cat} ({len(lines)})", item_block(lines)))
+# Build the CV body once per format. Do not nest content-visible blocks.
 teach_intro = "Materials and syllabi: [macartan.github.io/teaching](https://macartan.github.io/teaching/).\n\n"
-act_subs.append(fold_md(f"Teaching ({len(teach_lines)})", teach_intro + item_block(teach_lines)))
-act_subs.append(fold_md(f"PhDs advised ({len(phd_bits)})", phd_para))
-act_subs.append(fold_md(f"Public presentations ({n_presentations})", pres_body))
-print(fold_md("Professional activities", "\n".join(act_subs), level="h2"))
 
-other_subs = []
-if extra_map.get("languages"):
-    other_subs.append(fold_md("Languages", extra_map["languages"]))
-if extra_map.get("fieldwork"):
-    other_subs.append(fold_md("Field research", extra_map["fieldwork"]))
-if other_subs:
-    print(fold_md("Other", "\n".join(other_subs), level="h2"))
+def section_tree(fold):
+    """fold(summary, body, level='h3') -> str for one output format."""
+    parts: list[str] = []
+
+    # Positions: one fold; Current/Previous are plain labels, not nested folds.
+    pos_body = (
+        f"**Current ({len(pos_current)}).**\n\n{item_block(pos_current)}\n\n"
+        f"**Previous ({len(pos_previous)}).**\n\n{item_block(pos_previous)}"
+    )
+    parts.append(fold("Professional positions", pos_body, "h2"))
+    parts.append(fold(f"Education ({len(edu_lines)})", item_block(edu_lines), "h2"))
+
+    aw_body = "\n".join([
+        fold(f"Prizes and fellowships ({len(aw_prize)})", item_block([award_line(r) for r in aw_prize])),
+        fold(f"Grants ({len(aw_grant)})", item_block([award_line(r) for r in aw_grant])),
+    ])
+    parts.append(fold("Awards and distinctions", aw_body, "h2"))
+
+    write_body = "\n".join([
+        fold(f"Books ({len(books)})", numbered_pubs(books, "book")),
+        fold(f"Peer-reviewed articles ({len(articles)})", numbered_pubs(articles, "article")),
+        fold(f"Book chapters ({len(chapters)})", numbered_pubs(chapters, "chapter")),
+        fold(f"Other publications ({len(other)})", numbered_pubs(other, "other")),
+    ])
+    parts.append(fold("Writing and research", write_body, "h2"))
+
+    soft_bits = [fold(f"Current ({len(soft_current)})", item_block(soft_current))]
+    if soft_previous:
+        soft_bits.append(fold(f"Previous ({len(soft_previous)})", item_block(soft_previous)))
+    parts.append(fold("Software", "\n".join(soft_bits), "h2"))
+
+    act_bits: list[str] = []
+    for cat in SVC_ORDER:
+        rows = svc_by_cat.get(cat, [])
+        if cat == "Journals":
+            rows = sorted(rows, key=lambda x: (x[0], x[1]))
+            lines = [x[1] for x in rows]
+            body_parts = []
+            if lines:
+                body_parts.append(item_block(lines))
+            if svc_reviewer:
+                body_parts.append(fold(f"Reviewer ({len(svc_reviewer)})", item_block(svc_reviewer)))
+            if not body_parts:
+                continue
+            n = len(lines) + len(svc_reviewer)
+            act_bits.append(fold(f"{cat} ({n})", "\n\n".join(body_parts)))
+            continue
+        if not rows:
+            continue
+        rows = sorted(rows, key=lambda x: (x[0], x[1]))
+        act_bits.append(fold(f"{cat} ({len(rows)})", item_block([x[1] for x in rows])))
+    for cat, rows in svc_by_cat.items():
+        if cat in SVC_ORDER:
+            continue
+        rows = sorted(rows, key=lambda x: (x[0], x[1]))
+        act_bits.append(fold(f"{cat} ({len(rows)})", item_block([x[1] for x in rows])))
+    act_bits.append(fold(f"Teaching ({len(teach_lines)})", teach_intro + item_block(teach_lines)))
+    act_bits.append(fold(f"PhDs advised ({len(phd_bits)})", phd_para))
+    act_bits.append(fold(f"Public presentations ({n_presentations})", pres_body))
+    parts.append(fold("Professional activities", "\n".join(act_bits), "h2"))
+
+    other_bits = []
+    if extra_map.get("languages"):
+        other_bits.append(fold("Languages", extra_map["languages"]))
+    if extra_map.get("fieldwork"):
+        other_bits.append(fold("Field research", extra_map["fieldwork"]))
+    if other_bits:
+        parts.append(fold("Other", "\n".join(other_bits), "h2"))
+    return "\n".join(parts)
+
+emit_both(section_tree(fold_html), section_tree(fold_typst))
 ```
