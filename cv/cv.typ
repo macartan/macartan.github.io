@@ -307,12 +307,6 @@
   #link("mailto:macartan.humphreys@wzb.eu")[macartan.humphreys\@wzb.eu] · 
   #link("https://macartan.github.io")[macartan.github.io]
 ]
-```
-<>:9: SyntaxWarning: "\@" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\@"? A raw string is also an option.
-<>:9: SyntaxWarning: "\@" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\@"? A raw string is also an option.
-C:\Users\humphreys\AppData\Local\Temp\ipykernel_144300\4082810500.py:9: SyntaxWarning: "\@" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\@"? A raw string is also an option.
-  print('  #link("mailto:macartan.humphreys@wzb.eu")[macartan.humphreys\@wzb.eu] · ')
-```
 
 = Professional positions (10)
 <professional-positions-10>
