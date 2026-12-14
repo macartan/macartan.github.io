@@ -2167,8 +2167,42 @@ vertical-align: -.125em;
 h1.title { font-size: 1.8rem; margin-bottom: 0.2rem; }
 .subtitle { color: #444; margin-bottom: 1.2rem; }
 .cv-contact { text-align: center; margin: 0.4rem 0 1.4rem; color: #333; }
-details { margin: 0.6rem 0 1rem; }
-details > summary { cursor: pointer; font-weight: 600; }
+
+h2 { font-size: 1.35rem; margin-top: 1.6rem; margin-bottom: 0.5rem; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; }
+h3 { font-size: 1.1rem; margin-top: 1rem; }
+details { margin: 0.35rem 0; }
+details > summary {
+cursor: pointer;
+list-style: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+content: "▸";
+display: inline-block;
+width: 1em;
+color: #666;
+margin-right: 0.25rem;
+}
+details[open] > summary::before { content: "▾"; }
+
+details.cv-fold-h2 {
+margin: 0.85rem 0;
+}
+details.cv-fold-h2 > summary {
+font-size: 1.35rem;
+font-weight: 600;
+border-bottom: 1px solid #ddd;
+padding-bottom: 0.25rem;
+margin-bottom: 0.35rem;
+}
+
+details.cv-fold-h2 details.cv-fold-h3 {
+margin: 0.3rem 0 0.3rem 0.15rem;
+}
+details.cv-fold-h3 > summary {
+font-size: 1.05rem;
+font-weight: 600;
+}
 .cv-item { margin: 0.35rem 0; }
 a, a:visited { color: #c45c14; text-decoration: underline; text-underline-offset: 2px; }
 a:hover { color: #a04810; }</style>
@@ -2181,24 +2215,7 @@ a:hover { color: #a04810; }</style>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="cv.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></div>
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Macartan Humphreys</h1>
-<p class="subtitle lead">Curriculum Vitae</p>
-</div>
 
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <div class="cv-contact">
@@ -2206,11 +2223,13 @@ a:hover { color: #a04810; }</style>
 <a href="mailto:macartan.humphreys@wzb.eu">macartan.humphreys@wzb.eu</a> · <a href="https://macartan.github.io">https://macartan.github.io</a></p>
 <p>14 December 2026</p>
 </div>
-<section id="professional-positions" class="level2">
-<h2 class="anchored" data-anchor-id="professional-positions">Professional positions</h2>
-<details>
+<pre><code>&lt;&gt;:9: SyntaxWarning: &quot;\@&quot; is an invalid escape sequence. Such sequences will not work in the future. Did you mean &quot;\\@&quot;? A raw string is also an option.
+&lt;&gt;:9: SyntaxWarning: &quot;\@&quot; is an invalid escape sequence. Such sequences will not work in the future. Did you mean &quot;\\@&quot;? A raw string is also an option.
+C:\Users\humphreys\AppData\Local\Temp\ipykernel_144300\4082810500.py:9: SyntaxWarning: &quot;\@&quot; is an invalid escape sequence. Such sequences will not work in the future. Did you mean &quot;\\@&quot;? A raw string is also an option.
+  print(&#39;  #link(&quot;mailto:macartan.humphreys@wzb.eu&quot;)[macartan.humphreys\@wzb.eu] · &#39;)</code></pre>
+<details class="cv-fold-h2">
 <summary>
-Positions (10)
+Professional positions (10)
 </summary>
 <p><strong>2017–</strong> Director <a href="https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality">IPI unit</a>, <a href="http://www.wzb.eu">WZB Berlin Social Science Center</a> (Berlin)</p>
 <p>Honorary Professor (Social Science), <a href="https://www.sowi.hu-berlin.de/de/lehrbereiche">Humboldt University</a> (Berlin)</p>
@@ -2223,10 +2242,7 @@ Positions (10)
 <p><strong>2000–2001</strong> Research Fellow, Harvard Center for International Development (Cambridge, MA)</p>
 <p><strong>1994–2002</strong> Various positions and consultancies, ENDA Tiers Monde; ENDA Morocco; World Bank; UNCTAD; Harvard School of Public Health (Senegal, Morocco, Ghana, USA). ENDA Dakar 1994–96; ENDA Morocco 1997; World Bank 1999; UNCTAD 2000; Harvard School of Public Health 2002</p>
 </details>
-</section>
-<section id="education" class="level2">
-<h2 class="anchored" data-anchor-id="education">Education</h2>
-<details>
+<details class="cv-fold-h2">
 <summary>
 Education (5)
 </summary>
@@ -2236,10 +2252,11 @@ Education (5)
 <p><strong>1994</strong> B.A. in History and Politics, Trinity College Dublin. Double First Class Honors; Gold Medal for Exceptional Merit</p>
 <p><strong>1992–1993</strong> Licence program (Erasmus), Charles de Gaulle Université Lille III</p>
 </details>
-</section>
-<section id="awards-and-distinctions" class="level2">
-<h2 class="anchored" data-anchor-id="awards-and-distinctions">Awards and distinctions</h2>
-<details>
+<details class="cv-fold-h2">
+<summary>
+Awards and distinctions
+</summary>
+<details class="cv-fold-h3">
 <summary>
 Prizes and fellowships (28)
 </summary>
@@ -2272,7 +2289,7 @@ Prizes and fellowships (28)
 <p><strong>1999</strong> Distinction for best examinations performance. Economics, Oxford</p>
 <p><strong>1994</strong> Trinity College Gold Medal. exceptional merit</p>
 </details>
-<details>
+<details class="cv-fold-h3">
 <summary>
 Grants (21)
 </summary>
@@ -2298,12 +2315,12 @@ Grants (21)
 <p><strong>2002</strong> Grant. Harry Frank Guggenheim Foundation. Ethnic politics ($29,608)</p>
 <p><strong>1997</strong> Harvard Committee for Middle Eastern Studies summer research grant</p>
 </details>
-</section>
-<section id="writing-and-research" class="level2">
-<h2 class="anchored" data-anchor-id="writing-and-research">Writing and research</h2>
-<section id="books" class="level3">
-<h3 class="anchored" data-anchor-id="books">Books</h3>
-<details>
+</details>
+<details class="cv-fold-h2">
+<summary>
+Writing and research
+</summary>
+<details class="cv-fold-h3">
 <summary>
 Books (6)
 </summary>
@@ -2314,10 +2331,7 @@ Books (6)
 <p><strong>2</strong>. James Habyarimana, Macartan Humphreys, Daniel N Posner, and Jeremy M Weinstein. <a href="https://www.russellsage.org/publications/coethnicity-0"><em>Coethnicity: diversity and the dilemmas of collective action</em></a>. Russell Sage Foundation. 2009. <a href="https://www.russellsage.org/publications/coethnicity-0">html</a></p>
 <p><strong>1</strong>. Macartan Humphreys, Jeffrey D Sachs, and Joseph E Stiglitz. <em>Escaping the resource curse</em>. Columbia university press. 2007.</p>
 </details>
-</section>
-<section id="articles" class="level3">
-<h3 class="anchored" data-anchor-id="articles">Articles</h3>
-<details>
+<details class="cv-fold-h3">
 <summary>
 Peer-reviewed articles (45)
 </summary>
@@ -2367,12 +2381,9 @@ Peer-reviewed articles (45)
 <p><strong>2</strong>. Macartan Humphreys. <a href="https://journals.sagepub.com/doi/10.1177/0022002705277545"><em>Natural resources, conflict, and conflict resolution: Uncovering the mechanisms</em></a>. Journal of conflict resolution. 508–537. 2005. <a href="https://macartan.github.io/assets/pdf/papers/2005_JCR_Natural_Resources.pdf">pdf</a> · <a href="https://journals.sagepub.com/doi/10.1177/0022002705277545">html</a></p>
 <p><strong>1</strong>. Macartan Humphreys. <a href="https://www.cairn.info/revue-tiers-monde-2003-2-page-269.htm"><em>Aspects économiques des guerres civiles</em></a>. Revue tiers monde. 269–295. 2003. <a href="https://www.cairn.info/revue-tiers-monde-2003-2-page-269.htm">html</a></p>
 </details>
-</section>
-<section id="book-chapters" class="level3">
-<h3 class="anchored" data-anchor-id="book-chapters">Book chapters</h3>
-<details>
+<details class="cv-fold-h3">
 <summary>
-Chapters (8)
+Book chapters (8)
 </summary>
 <p><strong>8</strong>. Anna Wilke and Macartan Humphreys. <a href="https://www.semanticscholar.org/paper/Field-Experiments%2C-Theory%2C-and-External-Validity-Wilke-Humphreys/54d4efc6b2c9020da0a275273ccb7c8703181dea"><em>Field experiments, theory, and external validity</em></a>. In The SAGE Handbook of Research Methods in Political Science and International Relations. edited by Luigi Curini and Robert Franzese. SAGE. pp. 1007–35. 2020. <a href="https://macartan.github.io/assets/pdf/papers/2019_field_experiment.pdf">pdf</a> · <a href="https://www.semanticscholar.org/paper/Field-Experiments%2C-Theory%2C-and-External-Validity-Wilke-Humphreys/54d4efc6b2c9020da0a275273ccb7c8703181dea">html</a></p>
 <p><strong>7</strong>. James D Fearon and Macartan Humphreys. <a href="https://library.oapen.org/bitstream/handle/20.500.12657/25125/9780198829591_Towards_Gender_Equity_in_Development.pdf?sequence=1#page=242"><em>Why do women co-operate more in women’s groups?</em></a>. In Towards Gender Equity in Development. edited by Siwan Anderson, Lori Beaman, and Jean-Philippe Platteau. Oxford University Press. pp. 217–244. 2018. <a href="https://macartan.github.io/assets/pdf/papers/2018_women_development.pdf">pdf</a> · <a href="https://library.oapen.org/bitstream/handle/20.500.12657/25125/9780198829591_Towards_Gender_Equity_in_Development.pdf?sequence=1#page=242">html</a></p>
@@ -2383,10 +2394,7 @@ Chapters (8)
 <p><strong>2</strong>. Macartan Humphreys and Habaye Ag Mohamed. <a href="https://openknowledge.worldbank.org/bitstream/handle/10986/7437/344110v10PAPER101Official0Use0only1.pdf?sequence=1&amp;isAllowed=y"><em>Senegal and Mali: A Comparative Study of Rebellions in West Africa</em></a>. In Understanding Civil War: Evidence and Analysis. edited by Paul Collier and Nicholas Sambanis. World Bank. pp. 247–302. 2005. <a href="https://macartan.github.io/assets/pdf/papers/2005_senegal_mali.pdf">pdf</a> · <a href="https://openknowledge.worldbank.org/bitstream/handle/10986/7437/344110v10PAPER101Official0Use0only1.pdf?sequence=1&amp;isAllowed=y">html</a></p>
 <p><strong>1</strong>. Macartan Humphreys. <a href="https://doi.org/10.1515/9781685857561-004"><em>Natural Resources and Armed Conflicts: Issues and Options</em></a>. In Profiting from Peace: Managing the Resource Dimensions of Civil War. edited by Karen Ballentine and Heiko Nitzschke. Lynne Rienner Publishers. pp. 25–52. 2005. <a href="https://doi.org/10.1515/9781685857561-004">html</a></p>
 </details>
-</section>
-<section id="other-publications" class="level3">
-<h3 class="anchored" data-anchor-id="other-publications">Other publications</h3>
-<details>
+<details class="cv-fold-h3">
 <summary>
 Grey literature and reviews (10)
 </summary>
@@ -2401,11 +2409,12 @@ Grey literature and reviews (10)
 <p><strong>2</strong>. James D Fearon, Macartan Humphreys, and Jeremy M Weinstein. <a href="https://doi.org/10.1596/1020-797x_11_2_50"><em>Evaluating Community-Driven Reconstruction: Lessons from post-conflict Liberia</em></a>. Development Outreach. 2009. <a href="https://doi.org/10.1596/1020-797x_11_2_50">html</a> · <a href="https://doi.org/10.1596/1020-797x_11_2_50">doi</a></p>
 <p><strong>1</strong>. Macartan Humphreys. <a href="https://doi.org/10.1002/j.1538-165X.2004.tb01311.x"><em>States and Markets: A Primer in Political Economy</em></a>. Political Science Quarterly. Review of Adam Przeworski, States and Markets: A Primer in Political Economy (Cambridge University Press, 2003). 2004. <a href="https://macartan.github.io/assets/pdf/papers/2004_review_przeworski_states_markets.pdf">pdf</a> · <a href="https://doi.org/10.1002/j.1538-165X.2004.tb01311.x">html</a> · <a href="https://doi.org/10.1002/j.1538-165X.2004.tb01311.x">doi</a></p>
 </details>
-</section>
-</section>
-<section id="software" class="level2">
-<h2 class="anchored" data-anchor-id="software">Software</h2>
-<details>
+</details>
+<details class="cv-fold-h2">
+<summary>
+Software
+</summary>
+<details class="cv-fold-h3">
 <summary>
 Current (5)
 </summary>
@@ -2415,16 +2424,18 @@ Current (5)
 <p><strong>2018</strong> <a href="https://cran.r-project.org/package=Fabricatr"><em>Fabricatr</em></a>. R package for simulating social science data before it is collected With G. Blair, J. Cooper, A. Coppock, A. Rudkin, N. Fultz.</p>
 <p><strong>2026</strong> <a href="https://cran.r-project.org/package=randomizr"><em>randomizr</em></a>. R package for random assignment and sampling in experiments</p>
 </details>
-<details>
+<details class="cv-fold-h3">
 <summary>
 Previous (1)
 </summary>
 <p><strong>2018–2026</strong> <a href="https://cran.r-project.org/package=estimatr"><em>estimatr</em></a>. Fast estimators for design-based inference (authorship ended 2026) With G. Blair, J. Cooper, A. Coppock, L. Sonnet, N. Fultz.</p>
 </details>
-</section>
-<section id="professional-activities" class="level2">
-<h2 class="anchored" data-anchor-id="professional-activities">Professional activities</h2>
-<details>
+</details>
+<details class="cv-fold-h2">
+<summary>
+Professional activities
+</summary>
+<details class="cv-fold-h3">
 <summary>
 Journals (11)
 </summary>
@@ -2436,7 +2447,7 @@ Journals (11)
 <p>Editorial board: Journal of Experimental Political Science (2015–2017)</p>
 <p>Editorial board: Political Science Research and Methods (2013–)</p>
 <p>Editorial board: <a href="https://www.apsanet.org/apsr">American Political Science Review</a> (2016–2024)</p>
-<details>
+<details class="cv-fold-h3">
 <summary>
 Reviewer (3)
 </summary>
@@ -2445,7 +2456,7 @@ Reviewer (3)
 <p>Other: Science, Science Advances, BMJ, PNAS, Norton, Cambridge University Press, Princeton University Press</p>
 </details>
 </details>
-<details>
+<details class="cv-fold-h3">
 <summary>
 Professional associations (11)
 </summary>
@@ -2461,7 +2472,7 @@ Professional associations (11)
 <p>Board member, Working Group on African Political Economy (WGAPE) (2013–2015)</p>
 <p>Member, Laboratory in Comparative Ethnic Processes (LiCEP)</p>
 </details>
-<details>
+<details class="cv-fold-h3">
 <summary>
 Committees (15)
 </summary>
@@ -2481,7 +2492,7 @@ Committees (15)
 <p>Panelist, National Science Foundation</p>
 <p><a href="https://www.apsanet.org/TASK-FORCES">APSA Committee on Human Subjects Research</a></p>
 </details>
-<details>
+<details class="cv-fold-h3">
 <summary>
 Advisory boards (4)
 </summary>
@@ -2490,44 +2501,47 @@ Advisory boards (4)
 <p><a href="https://egap.org/">Director, Evidence in Governance and Politics Network (EGAP)</a> (2012–2015)</p>
 <p><a href="https://www.wfp.org/publications/annual-report-strategic-advisory-panel-impact-evaluation-wfp">Member, Strategic Advisory Panel on Impact Evaluation, World Food Programme</a></p>
 </details>
-</section>
-<section id="teaching" class="level2">
-<h2 class="anchored" data-anchor-id="teaching">Teaching</h2>
-<p>Materials and syllabi: <a href="https://macartan.github.io/teaching/">macartan.github.io/teaching</a>.</p>
-<details>
+<details class="cv-fold-h3">
 <summary>
-Courses and workshops (5)
+Teaching (5)
 </summary>
+<p>Materials and syllabi: <a href="https://macartan.github.io/teaching/">macartan.github.io/teaching</a>.</p>
 <p><strong>Causal inference.</strong> <a href="https://macartan.github.io/ci/">Causal Inference and Experimental Design</a> (Humboldt); <a href="https://integrated-inferences.github.io/short-course/">Causal models for qualitative inference and mixed methods</a> (GESIS, 2026)</p>
 <p><strong>Experimental design.</strong> EGAP Learning Days: Ghana (2015); Malawi (2017); Njala College, Sierra Leone (2014); <a href="https://egap.github.io/learningdays-resources/abidjan_2026/index.html">Abidjan (2026)</a>. Other short courses: Center for Development Strategies, New York (2011); NYU-AD (2015, 2016); Essex Summer School (2016); University of Cologne (2017).</p>
 <p><strong>Development and related.</strong> political economy of development (<a href="https://macartan.github.io/assets/pdf/PED_2004_syllabus.doc">2004</a>, <a href="https://macartan.github.io/assets/pdf/teaching/PED_2010_syllabus.pdf">2009</a>, <a href="https://macartan.github.io/assets/pdf/teaching/PED_2010_syllabus.pdf">2010</a>, <a href="https://macartan.github.io/assets/pdf/teaching/PED_2018_syllabus.pdf">2018</a>); discrimination and political inequality (<a href="https://macartan.github.io/assets/pdf/teaching/POLINQ_2018_syllabus.pdf">2018</a>); comparative politics field seminar (<a href="https://macartan.github.io/assets/pdf/teaching/CP_2013_syllabus.pdf">2013</a>, <a href="https://macartan.github.io/assets/pdf/teaching/CP_2014_Handbook.pdf">2014 handbook</a>, <a href="https://macartan.github.io/assets/pdf/teaching/CP_2014_Handbook.pdf">2015 handbook</a>); development strategies / SSDS (<a href="https://macartan.github.io/teaching/ssds-2016">2015–16</a>, <a href="https://macartan.github.io/teaching/ssds-2023">2023</a>; Humboldt <a href="https://macartan.github.io/teaching/ds-hu-2023">2023</a>); political violence (<a href="https://macartan.github.io/assets/pdf/teaching/VIOLENCE_2010_syllabus.pdf">2010</a>, <a href="https://macartan.github.io/assets/pdf/teaching/VIOLENCE_2011_syllabus.pdf">2011</a>); ethnic politics (<a href="https://macartan.github.io/assets/pdf/teaching/ETH_2008_syllabus.pdf">2008</a>); African civil wars (<a href="https://macartan.github.io/assets/pdf/teaching/CW_2005_syllabus.pdf">2005</a>); African politics (<a href="https://macartan.github.io/assets/pdf/teaching/AF_syllabus_2004.pdf">2004</a>)</p>
 <p><strong>Game theory.</strong> formal theory and political philosophy (<a href="https://macartan.github.io/assets/pdf/teaching/Phil_2014_Syllabus.pdf">2014</a>); game theory and political theory (<a href="https://macartan.github.io/assets/pdf/teaching/GTPT_2008_syllabus.pdf">2008</a>, <a href="https://macartan.github.io/assets/pdf/teaching/GTPT_2009_syllabus.pdf">2009</a>, <a href="https://macartan.github.io/assets/pdf/teaching/GTPT_2010_syllabus.pdf">2010</a>, <a href="https://macartan.github.io/assets/pdf/teaching/GTPT_2011_syllabus.pdf">2011</a>); doing game theory (<a href="https://macartan.github.io/assets/pdf/teaching/GT_2003_syllabus.pdf">2003</a>, <a href="https://macartan.github.io/assets/pdf/teaching/GT_2004_syllabus.pdf">2004</a>, <a href="https://macartan.github.io/assets/pdf/teaching/GT_2005_syllabus.pdf">2005</a>)</p>
 <p><strong>Research seminars.</strong> senior honors thesis seminar (<a href="https://macartan.github.io/assets/pdf/teaching/HON_2014_syllabus.pdf">2014–15</a>, <a href="https://macartan.github.io/assets/pdf/teaching/HON_2014_syllabus.pdf">2015–16</a>, <a href="https://macartan.github.io/assets/pdf/teaching/HON_2016_syllabus.pdf">2016–17</a>, <a href="https://macartan.github.io/teaching/honors-seminar-21-22">2021–22</a>); dissertation seminar (<a href="https://macartan.github.io/assets/pdf/teaching/DISS_2007_syllabus.pdf">2007</a>); <a href="https://macartan.github.io/dd_bootcamp/">DeclareDesign bootcamp</a> (EUI, 2024); <a href="https://macartan.github.io/writing_seminar/">writing seminar</a> (Humboldt / Trinity)</p>
 </details>
-</section>
-<section id="phds-advised" class="level2">
-<h2 class="anchored" data-anchor-id="phds-advised">PhDs advised</h2>
-<details>
+<details class="cv-fold-h3">
 <summary>
 PhDs advised (28)
 </summary>
 <p>PhDs advised: Kate Baldwin (Yale); Bernd Beber (NYU; RWI); Abhit Bhandari (Temple); Jasper Cooper (UCSD); Grant Gordon (IRC); Guy Grossman (U Penn); Anselm Hager (Humboldt); Patrice Howard (Social Impact); Salif Jaiteh (IDinsight); Sarah Khan (Yale; American); Jeff Krutz (MSU); Jordan Kyle (IFPRI); Carmen le Foulon (PCU, Chile); Thomas Leavitt (Harvard); Summer Lindsey (Rutgers); Eric Mvukiyehe (World Bank; Duke); Abiola Oyebanjo (Policy Innovation Center); Laura Paler (Pitt; American); Cyrus Samii (NYU); Alexandra Scacco (NYU; WZB); Kunaal Sharma (ETH); Neelanjan Sircar (Centre for Policy Research); Elizabeth Sperber (U Denver); Georgiy Syunyaev (Vanderbilt); Camille Strauss-Kahn; Anna Wilke (Wash U; NYU); Matthew Winters (UIUC); Peter van der Windt (NYU-AD).</p>
 </details>
-</section>
-<section id="public-presentations" class="level2">
-<h2 class="anchored" data-anchor-id="public-presentations">Public presentations</h2>
-<details>
+<details class="cv-fold-h3">
 <summary>
-Seminars and conferences (74)
+Public presentations (74)
 </summary>
 <p>Presentations at conferences and seminars including The Africa Economics Research Consortium (Nairobi) (2001); APSA (2001, 2002, 2004, 2005, 2006, 2007, 2008, 2010, 2013, 2015, 2017, 2021, 2022); Arizona State University (2015); Bamberg (2017); Bocconi (2023); BYU (2014); Brown University (2009); Brookings (2016); Collège de France (2007); CUNY (2005); Concern (2009); DEval (2019); DFID (Nairobi, Kinshasa, and London) (2012, 2013, 2014, 2017, 2018, 2019); ECPR (Marburg) (2003); EUI (2022); Georgetown University (2007); Goodenough College (2013); Göttingen (2017); Gothenburg (2017); Harvard (African Studies) (2003); Harvard (PPE Seminar) (2002, 2015); Harvard (Political Violence Group) (2006); Harvard Academy (2009, 2014); Hebrew University (2013); Heidelberg University (2013, 2017); Hertie School of Governance, Berlin (2013, 2022); IDRC (Ottawa) (2001); The International Peace Academy (2004, 2005, 2006); The International Peace Institute (2009); The International Peace Research Institute (Oslo) (2001, 2004); International Rescue Committee, NY and DRC (2008, 2010, 2011, 2012); University of Cologne (2017); LMU Munich (2022); LSE (2010, 2012, 2025); Makerere University (2006); Nova Business School, Lisbon (2013); Oxford (CSAE) (2000, 2006, 2017 (keynote)); Oxford (Nuffield) (2000, 2005, 2006, 2009, 2013, 2018); MIT (2002, 2016); NYU (2004, 2006, 2008, 2009, 2010, 2012, 2024); Panthéon-Sorbonne University (2022); Princeton (2005, 2007, 2010, 2014, 2015); Princeton IAS (2015); Rice (2015, 2023); Rochester (2009); Rutgers (2011); SEEDEC (keynote) (2017); RWI (2025); Stanford (2003, 2007, 2009, 2012); SUNY (2010); TU Berlin (2013); <a href="https://macartan.github.io/slides/tcd_2023.html">Trinity College Dublin (2007, 2009, 2022, 2023, 2024)</a>; Universidad Javeriana (Bogotá) (2003); University of Benin (2020); University of British Columbia (2003, 2011, 2012); UC Berkeley (2012); UC Irvine (2002); UCLA (2002); UC San Diego (2013); UCL (2010, 2013, 2018); University of Konstanz (2015); University of Michigan (2015); University of Maryland (2011); University of Essex (2018); University of Toronto (2013); University of Washington (2012); University of Wisconsin (2016); Wageningen University (2009, 2013); Washington University (2004); WIDER (2022); World Bank (1999, 2009, 2010, 2013, 2014, 2015, 2017); <a href="https://macartan.github.io/slides/2020312_humphreys_wfp.html">World Food Programme (2020, 2023)</a>; WZB (2012, 2013, 2014, 2015, 2016, 2018, 2019, 2020, 2025); Yale (2003, 2005, 2006, 2008, 2009, 2021).</p>
 </details>
-</section>
-<section id="other" class="level2">
-<h2 class="anchored" data-anchor-id="other">Other</h2>
-<p><strong>Languages.</strong> Reasonable French, advancing German, declining Irish and Wolof.</p>
-<p><strong>Field research.</strong> Chad, Colombia, DR Congo, Gambia, Ghana, Guinea Bissau, Haiti, India, Indonesia, Lebanon, Liberia, Mali, Mauritania, Morocco, Nigeria, Sao Tome e Principe, Senegal, Sierra Leone, Uganda.</p>
-</section>
+</details>
+<details class="cv-fold-h2">
+<summary>
+Other
+</summary>
+<details class="cv-fold-h3">
+<summary>
+Languages
+</summary>
+<p>Reasonable French, advancing German, declining Irish and Wolof.</p>
+</details>
+<details class="cv-fold-h3">
+<summary>
+Field research
+</summary>
+<p>Chad, Colombia, DR Congo, Gambia, Ghana, Guinea Bissau, Haiti, India, Indonesia, Lebanon, Liberia, Mali, Mauritania, Morocco, Nigeria, Sao Tome e Principe, Senegal, Sierra Leone, Uganda.</p>
+</details>
+</details>
 
 </main>
 <!-- /main column -->

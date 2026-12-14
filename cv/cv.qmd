@@ -18,9 +18,13 @@ format:
       x: 1.5cm
       y: 1.4cm
     fontsize: 9pt
+    metadata:
+      title: ""
+      subtitle: ""
 execute:
   echo: false
   warning: false
+  freeze: false
 ---
 
 ```{=typst}
@@ -28,6 +32,11 @@ execute:
   set text(size: 8pt, fill: luma(100))
   align(center)[#datetime.today().display("[day] [month repr:long] [year]")]
 })
+#align(center)[
+  #text(size: 1.5em)[Macartan Humphreys] \
+  #text(size: 1.1em)[Curriculum Vitae]
+]
+#v(0.6em)
 ```
 
 ```{python}
@@ -37,6 +46,7 @@ from __future__ import annotations
 
 import csv
 import html
+import json
 import os
 import re
 import sys
@@ -54,13 +64,30 @@ CHAPTER_OFF = {"nellis2019learning", "humphreys2007political"}
 SVC_ORDER = ["Journals", "Professional associations", "Committees", "Advisory boards"]
 TODAY = date.today().strftime("%d %B %Y")
 
-_argv = " ".join(sys.argv).lower()
-_env_bits = " ".join(f"{k}={v}" for k, v in os.environ.items() if any(s in k.upper() for s in ("QUARTO", "FORMAT", "TYPST"))).lower()
-IS_TYPST = (
-    os.environ.get("CV_FORMAT", "").lower() == "typst"
-    or "typst" in _argv
-    or "typst" in _env_bits
-)
+def _detect_typst() -> bool:
+    """Best-effort; dual content-visible blocks do not rely on this."""
+    if os.environ.get("CV_FORMAT", "").lower() == "typst":
+        return True
+    for key in ("QUARTO_PROJECT_OUTPUT_FORMAT", "QUARTO_RENDER_FORMAT"):
+        val = (os.environ.get(key) or "").lower()
+        if val in {"typst", "pdf"} or "typst" in val:
+            return True
+    try:
+        opts = json.loads(os.environ.get("QUARTO_JUPYTER_OPTIONS", "{}"))
+        ident = (opts.get("format") or {}).get("identifier") or {}
+        if ident.get("target-format") == "typst":
+            return True
+    except (json.JSONDecodeError, AttributeError, TypeError):
+        pass
+    env_bits = " ".join(
+        f"{k}={v}" for k, v in os.environ.items()
+        if any(s in k.upper() for s in ("QUARTO", "FORMAT", "TYPST"))
+    ).lower()
+    if "typst" in env_bits:
+        return True
+    return "typst" in " ".join(sys.argv).lower()
+
+IS_TYPST = _detect_typst()
 IS_HTML = not IS_TYPST
 
 def read_csv(name: str) -> list[dict]:
@@ -181,11 +208,17 @@ def format_pub(e: dict, kind: str, n: int) -> str:
         body = f"{body} {extra}"
     return body
 
-def fold_md(summary: str, body: str, open_: bool = False) -> str:
-    if IS_TYPST:
-        return f"**{summary}**\n\n{body}\n"
+def fold_md(summary: str, body: str, open_: bool = False, level: str = "h3") -> str:
+    """Emit format-specific blocks (Quarto freeze is per-hash, not per-format)."""
+    prefix = "##" if level == "h2" else "###"
+    typst_part = f"{prefix} {summary}\n\n{body.strip()}\n"
     op = " open" if open_ else ""
-    return f"<details{op}><summary>{esc(summary)}</summary>\n\n{body}\n\n</details>\n"
+    cls = "cv-fold-h2" if level == "h2" else "cv-fold-h3"
+    html_part = f'<details class="{cls}"{op}><summary>{esc(summary)}</summary>\n\n{body}\n\n</details>\n'
+    return (
+        f'::: {{.content-visible when-format="typst"}}\n\n{typst_part}\n:::\n\n'
+        f'::: {{.content-visible when-format="html"}}\n\n{html_part}\n:::\n\n'
+    )
 
 def item_block(lines: list[str]) -> str:
     return "\n\n".join(lines)
@@ -380,98 +413,57 @@ extra_map = {r.get("type"): r.get("text") for r in extra}
 addr = "E308 Reichpietschufer 50, 10785 Berlin, Germany"
 mail = "[macartan.humphreys@wzb.eu](mailto:macartan.humphreys@wzb.eu)"
 web = "[https://macartan.github.io](https://macartan.github.io)"
-if IS_TYPST:
-    # Date lives in the page footer for PDF; center the contact block only.
-    print("#align(center)[")
-    print(f"{addr} \\")
-    print(f"{mail} · {web}")
-    print("]")
-    print()
-else:
-    print("::: {.cv-contact}")
-    print(f"{addr}  ")
-    print(f"{mail} · {web}")
-    print("")
-    print(TODAY)
-    print(":::")
+print('::: {.content-visible when-format="typst"}')
+print()
+print("```{=typst}")
+print("#align(center)[")
+print(f"  {addr} \\")
+print('  #link("mailto:macartan.humphreys@wzb.eu")[macartan.humphreys\@wzb.eu] · ')
+print('  #link("https://macartan.github.io")[macartan.github.io]')
+print("]")
+print("```")
+print()
+print(":::")
+print()
+print('::: {.content-visible when-format="html"}')
+print()
+print("::: {.cv-contact}")
+print(f"{addr}  ")
+print(f"{mail} · {web}")
+print("")
+print(TODAY)
+print(":::")
+print()
+print(":::")
 ```
-
-## Professional positions
 
 ```{python}
 #| echo: false
 #| output: asis
-print(fold_md(f"Positions ({len(pos_lines)})", item_block(pos_lines)))
-```
+# Top-level folds only; subsections nest inside and appear on first open.
+print(fold_md(f"Professional positions ({len(pos_lines)})", item_block(pos_lines), level="h2"))
+print(fold_md(f"Education ({len(edu_lines)})", item_block(edu_lines), level="h2"))
 
-## Education
+aw_subs = [
+    fold_md(f"Prizes and fellowships ({len(aw_prize)})", item_block([award_line(r) for r in aw_prize])),
+    fold_md(f"Grants ({len(aw_grant)})", item_block([award_line(r) for r in aw_grant])),
+]
+print(fold_md("Awards and distinctions", "\n".join(aw_subs), level="h2"))
 
-```{python}
-#| echo: false
-#| output: asis
-print(fold_md(f"Education ({len(edu_lines)})", item_block(edu_lines)))
-```
+write_subs = [
+    fold_md(f"Books ({len(books)})", numbered_pubs(books, "book")),
+    fold_md(f"Peer-reviewed articles ({len(articles)})", numbered_pubs(articles, "article")),
+    fold_md(f"Book chapters ({len(chapters)})", numbered_pubs(chapters, "chapter")),
+    fold_md(f"Grey literature and reviews ({len(other)})", numbered_pubs(other, "other")),
+]
+print(fold_md("Writing and research", "\n".join(write_subs), level="h2"))
 
-## Awards and distinctions
-
-```{python}
-#| echo: false
-#| output: asis
-print(fold_md(f"Prizes and fellowships ({len(aw_prize)})", item_block([award_line(r) for r in aw_prize])))
-print(fold_md(f"Grants ({len(aw_grant)})", item_block([award_line(r) for r in aw_grant])))
-```
-
-## Writing and research
-
-### Books
-
-```{python}
-#| echo: false
-#| output: asis
-print(fold_md(f"Books ({len(books)})", numbered_pubs(books, "book")))
-```
-
-### Articles
-
-```{python}
-#| echo: false
-#| output: asis
-print(fold_md(f"Peer-reviewed articles ({len(articles)})", numbered_pubs(articles, "article")))
-```
-
-### Book chapters
-
-```{python}
-#| echo: false
-#| output: asis
-print(fold_md(f"Chapters ({len(chapters)})", numbered_pubs(chapters, "chapter")))
-```
-
-### Other publications
-
-```{python}
-#| echo: false
-#| output: asis
-print(fold_md(f"Grey literature and reviews ({len(other)})", numbered_pubs(other, "other")))
-```
-
-## Software
-
-```{python}
-#| echo: false
-#| output: asis
-chunks = [fold_md(f"Current ({len(soft_current)})", item_block(soft_current))]
+soft_subs = [fold_md(f"Current ({len(soft_current)})", item_block(soft_current))]
 if soft_previous:
-    chunks.append(fold_md(f"Previous ({len(soft_previous)})", item_block(soft_previous)))
-print("\n".join(chunks))
-```
+    soft_subs.append(fold_md(f"Previous ({len(soft_previous)})", item_block(soft_previous)))
+print(fold_md("Software", "\n".join(soft_subs), level="h2"))
 
-## Professional activities
-
-```{python}
-#| echo: false
-#| output: asis
-chunks = []
+act_subs = []
 for cat in SVC_ORDER:
     rows = svc_by_cat.get(cat, [])
     if cat == "Journals":
@@ -485,57 +477,30 @@ for cat in SVC_ORDER:
         if not body_parts:
             continue
         n = len(lines) + len(svc_reviewer)
-        chunks.append(fold_md(f"{cat} ({n})", "\n\n".join(body_parts)))
+        act_subs.append(fold_md(f"{cat} ({n})", "\n\n".join(body_parts)))
         continue
     if not rows:
         continue
     rows = sorted(rows, key=lambda x: (x[0], x[1]))
     lines = [x[1] for x in rows]
-    chunks.append(fold_md(f"{cat} ({len(lines)})", item_block(lines)))
+    act_subs.append(fold_md(f"{cat} ({len(lines)})", item_block(lines)))
 for cat, rows in svc_by_cat.items():
     if cat in SVC_ORDER:
         continue
     rows = sorted(rows, key=lambda x: (x[0], x[1]))
     lines = [x[1] for x in rows]
-    chunks.append(fold_md(f"{cat} ({len(lines)})", item_block(lines)))
-print("\n".join(chunks))
-```
+    act_subs.append(fold_md(f"{cat} ({len(lines)})", item_block(lines)))
+teach_intro = "Materials and syllabi: [macartan.github.io/teaching](https://macartan.github.io/teaching/).\n\n"
+act_subs.append(fold_md(f"Teaching ({len(teach_lines)})", teach_intro + item_block(teach_lines)))
+act_subs.append(fold_md(f"PhDs advised ({len(phd_bits)})", phd_para))
+act_subs.append(fold_md(f"Public presentations ({len(pres_bits)})", pres_para))
+print(fold_md("Professional activities", "\n".join(act_subs), level="h2"))
 
-## Teaching
-
-Materials and syllabi: [macartan.github.io/teaching](https://macartan.github.io/teaching/).
-
-```{python}
-#| echo: false
-#| output: asis
-print(fold_md(f"Courses and workshops ({len(teach_lines)})", item_block(teach_lines)))
-```
-
-## PhDs advised
-
-```{python}
-#| echo: false
-#| output: asis
-print(fold_md(f"PhDs advised ({len(phd_bits)})", phd_para))
-```
-
-## Public presentations
-
-```{python}
-#| echo: false
-#| output: asis
-print(fold_md(f"Seminars and conferences ({len(pres_bits)})", pres_para))
-```
-
-## Other
-
-```{python}
-#| echo: false
-#| output: asis
-bits = []
+other_subs = []
 if extra_map.get("languages"):
-    bits.append(f"**Languages.** {extra_map['languages']}")
+    other_subs.append(fold_md("Languages", extra_map["languages"]))
 if extra_map.get("fieldwork"):
-    bits.append(f"**Field research.** {extra_map['fieldwork']}")
-print("\n\n".join(bits))
+    other_subs.append(fold_md("Field research", extra_map["fieldwork"]))
+if other_subs:
+    print(fold_md("Other", "\n".join(other_subs), level="h2"))
 ```

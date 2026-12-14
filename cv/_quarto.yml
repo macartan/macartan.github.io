@@ -16,3 +16,6 @@ format:
       x: 1.5cm
       y: 1.4cm
     fontsize: 9pt
+    metadata:
+      title: ""
+      subtitle: ""
