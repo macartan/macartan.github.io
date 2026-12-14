@@ -16,6 +16,7 @@ format:
       x: 1.5cm
       y: 1.4cm
     fontsize: 9pt
+    section-numbering: "1.1"
     metadata:
       title: ""
       subtitle: ""

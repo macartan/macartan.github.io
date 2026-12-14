@@ -18,6 +18,7 @@ format:
       x: 1.5cm
       y: 1.4cm
     fontsize: 9pt
+    section-numbering: "1.1"
     metadata:
       title: ""
       subtitle: ""
@@ -275,14 +276,32 @@ extra = read_csv("extra.csv")
 award_links = {(r.get("match") or "").strip(): (r.get("url") or "").strip()
                for r in read_csv("award_links.csv") if (r.get("match") or "").strip()}
 
+def years_is_current(years: str) -> bool | None:
+    """True = open-ended/current; False = closed/previous; None = inherit prior row."""
+    y = (years or "").strip()
+    if not y:
+        return None
+    if re.search(r"(?i)\b(present|now|current)\s*$", y):
+        return True
+    yn = y.replace("—", "–").replace("-", "–")
+    # Open-ended range like "2017–" (trailing en-dash, no end year)
+    if yn.endswith("–"):
+        return True
+    return False
+
 columbia_linked = False
-pos_lines = []
+pos_current: list[str] = []
+pos_previous: list[str] = []
+in_current = False
 for r in positions:
     years = (r.get("years") or "").strip()
     title = r.get("title") or r.get("role") or ""
     org = r.get("organization") or ""
     loc = r.get("location") or ""
     note = r.get("note") or ""
+    flag = years_is_current(years)
+    if flag is not None:
+        in_current = flag
     # Link Columbia only on the first occurrence
     if columbia_linked:
         org_mapping = [x for x in ORG_LINKS if x[0] != "Columbia University"]
@@ -300,7 +319,7 @@ for r in positions:
         line += f" ({loc})"
     if note:
         line += f". {note}"
-    pos_lines.append(line)
+    (pos_current if in_current else pos_previous).append(line)
 
 edu_lines = []
 for r in education:
@@ -441,7 +460,12 @@ print(":::")
 #| echo: false
 #| output: asis
 # Top-level folds only; subsections nest inside and appear on first open.
-print(fold_md(f"Professional positions ({len(pos_lines)})", item_block(pos_lines), level="h2"))
+# Counts live on subsections when present (not duplicated on the parent head).
+pos_subs = [
+    fold_md(f"Current ({len(pos_current)})", item_block(pos_current)),
+    fold_md(f"Previous ({len(pos_previous)})", item_block(pos_previous)),
+]
+print(fold_md("Professional positions", "\n".join(pos_subs), level="h2"))
 print(fold_md(f"Education ({len(edu_lines)})", item_block(edu_lines), level="h2"))
 
 aw_subs = [

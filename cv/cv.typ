@@ -190,7 +190,7 @@
   heading-style: "normal",
   heading-color: black,
   heading-line-height: 0.65em,
-  sectionnumbering: none,
+  sectionnumbering: "1.1",
   toc: false,
   toc_title: none,
   toc_depth: none,
@@ -308,8 +308,10 @@
   #link("https://macartan.github.io")[macartan.github.io]
 ]
 
-= Professional positions (10)
-<professional-positions-10>
+= Professional positions
+<professional-positions>
+== Current (4)
+<current-4>
 #strong[2017--] Director #link("https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality")[IPI unit];, #link("http://www.wzb.eu")[WZB Berlin Social Science Center] (Berlin)
 
 Honorary Professor (Social Science), #link("https://www.sowi.hu-berlin.de/de/lehrbereiche")[Humboldt University] (Berlin)
@@ -318,6 +320,8 @@ Honorary Professor (Political Science), #link("https://www.tcd.ie/political-scie
 
 Honorary Professor (Economics), #link("https://www.tcd.ie/political-science/")[Trinity College Dublin] (Dublin)
 
+== Previous (6)
+<previous-6>
 #strong[2012--2023] Full Professor (Political Science), #link("https://polisci.columbia.edu/")[Columbia University] (New York, NY)
 
 #strong[2008--2012] Associate Professor (Political Science), Columbia University (New York, NY)
