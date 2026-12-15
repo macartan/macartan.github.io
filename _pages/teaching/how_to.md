@@ -14,6 +14,10 @@ section_boxes: grid
 * [How to write](/teaching/how-to-write)
 * How to respond to reviewers ([pdf](/assets/pdf/teaching/responses/response.pdf) | [text](/assets/pdf/teaching/responses/response.tex))
 
+### Fishing / selective reporting demo
+
+A small [interactive app](https://macartan.shinyapps.io/fish/) illustrating how flexible analysis choices (“fishing”) can manufacture significant results. Related paper: Humphreys, Sanchez de la Sierra, and van der Windt on research registration ([Political Analysis](/writing/articles/)).
+
 ### AI skills
 
 Save a skill page and point your AI at it (for example, if you use Cursor, put it under `~/.cursor/skills/<name>/SKILL.md`).
