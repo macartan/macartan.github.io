@@ -49,8 +49,16 @@ from __future__ import annotations
 import csv
 import html
 import re
+import sys
 from datetime import date
 from pathlib import Path
+
+# Quarto/Jupyter kernels may not put the document dir on sys.path.
+_cv_dir = Path.cwd()
+if not (_cv_dir / "parse_bib.py").exists() and (_cv_dir / "cv" / "parse_bib.py").exists():
+    _cv_dir = _cv_dir / "cv"
+if str(_cv_dir) not in sys.path:
+    sys.path.insert(0, str(_cv_dir))
 
 import parse_bib as _pb
 from parse_bib import parse_bib
@@ -406,14 +414,20 @@ for r in service:
     except ValueError:
         rank = 9
     # Reviewer lists stay plain text (no org linkify — avoids odd partial links)
-    if cat == "Journals" and rank == 3:
+    # Local service.csv: ranks 1–4 editorial roles; rank >= 5 = reviewer lists.
+    if cat == "Journals" and rank >= 5:
         line = item
         if years:
             line = f"{line} ({years})"
         svc_reviewer.append(line)
         continue
     item_l = md_link(item, url) if url else linkify(item, ORG_LINKS)
-    if cat == "Journals" and rank == 2 and not item_l.lower().startswith("associate"):
+    item_lc = (item or "").lower()
+    if (
+        cat == "Journals"
+        and not item_lc.startswith("associate")
+        and "guest editor" not in item_lc
+    ):
         line = f"Editorial board: {item_l}"
     else:
         line = item_l
@@ -475,13 +489,13 @@ def section_tree(fold):
     """fold(summary, body, level='h3') -> str for one output format."""
     parts: list[str] = []
 
-    # Positions: one fold; Current/Previous are plain labels, not nested folds.
+    # Positions: one fold; Current/Previous are plain labels (no counts).
     pos_body = (
-        f"**Current ({len(pos_current)}).**\n\n{item_block(pos_current)}\n\n"
-        f"**Previous ({len(pos_previous)}).**\n\n{item_block(pos_previous)}"
+        f"**Current.**\n\n{item_block(pos_current)}\n\n"
+        f"**Previous.**\n\n{item_block(pos_previous)}"
     )
     parts.append(fold("Professional positions", pos_body, "h2"))
-    parts.append(fold(f"Education ({len(edu_lines)})", item_block(edu_lines), "h2"))
+    parts.append(fold("Education", item_block(edu_lines), "h2"))
 
     aw_body = "\n".join([
         fold(f"Prizes and fellowships ({len(aw_prize)})", item_block([award_line(r) for r in aw_prize])),
@@ -527,7 +541,7 @@ def section_tree(fold):
             continue
         rows = sorted(rows, key=lambda x: (x[0], x[1]))
         act_bits.append(fold(f"{cat} ({len(rows)})", item_block([x[1] for x in rows])))
-    act_bits.append(fold(f"Teaching ({len(teach_lines)})", teach_intro + item_block(teach_lines)))
+    act_bits.append(fold("Teaching", teach_intro + item_block(teach_lines)))
     act_bits.append(fold(f"PhDs advised ({len(phd_bits)})", phd_para))
     act_bits.append(fold(f"Public presentations ({n_presentations})", pres_body))
     parts.append(fold("Professional activities", "\n".join(act_bits), "h2"))
