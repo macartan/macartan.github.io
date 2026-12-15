@@ -285,8 +285,8 @@ positions = read_csv("positions.csv")
 education = read_csv("education.csv")
 awards = read_csv("awards.csv")
 software = read_csv("software.csv")
+# Single source: venue inventory + optional year→URL links (links col: year=url;...).
 presentations = read_csv("presentations.csv")
-presentation_talks = read_csv("presentation_talks.csv")
 teaching = read_csv("teaching.csv")
 service = read_csv("service.csv")
 phd = read_csv("phd.csv")
@@ -294,20 +294,20 @@ extra = read_csv("extra.csv")
 award_links = {(r.get("match") or "").strip(): (r.get("url") or "").strip()
                for r in read_csv("award_links.csv") if (r.get("match") or "").strip()}
 
-# Venue+year → slide/video URL for year hyperlinks in the concatenated venue list.
-# Teaching-only and WZB-home talks are omitted from presentation_talks.csv.
-talk_url_by_venue_year: dict[tuple[str, str], str] = {}
-for r in presentation_talks:
-    venue = (r.get("venue") or "").strip()
-    year = (r.get("year") or "").strip()
-    url = (r.get("url") or "").strip()
-    if not (venue and year and url):
-        continue
-    if venue == "WZB":
-        continue
-    talk_url_by_venue_year[(venue, year)] = url
+def parse_presentation_links(links: str) -> dict[str, str]:
+    """Parse optional links column: '2024=https://...;2025=https://...'."""
+    out: dict[str, str] = {}
+    for chunk in (links or "").split(";"):
+        chunk = chunk.strip()
+        if not chunk or "=" not in chunk:
+            continue
+        year, url = chunk.split("=", 1)
+        year, url = year.strip(), url.strip()
+        if year and url:
+            out[year] = url
+    return out
 
-def link_presentation_years(venue: str, years: str) -> str:
+def link_presentation_years(years: str, url_by_year: dict[str, str]) -> str:
     """Make individual years hyperlinks when a slide/video URL is known."""
     if not years:
         return years
@@ -319,7 +319,7 @@ def link_presentation_years(venue: str, years: str) -> str:
         ys = re.findall(r"\b(?:19|20)\d{2}\b", raw)
         out = raw
         for y in ys:
-            url = talk_url_by_venue_year.get((venue, y))
+            url = url_by_year.get(y)
             if url:
                 out = out.replace(y, md_link(y, url), 1)
         parts.append(out)
@@ -437,7 +437,8 @@ n_presentations = 0
 for r in presentations:
     venue = r.get("venue") or ""
     years = r.get("years") or ""
-    years_md = link_presentation_years(venue, years) if years else ""
+    url_by_year = parse_presentation_links(r.get("links") or "")
+    years_md = link_presentation_years(years, url_by_year) if years else ""
     label = f"{venue} ({years_md})" if years_md else venue
     pres_bits.append(label)
     n_presentations += count_presentation_entries(years)

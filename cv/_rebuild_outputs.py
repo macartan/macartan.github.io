@@ -219,18 +219,25 @@ def build_service_lines():
     return svc_by_cat, svc_reviewer
 
 
-def build_presentations():
-    presentations = read_csv("presentations.csv")
-    talks = read_csv("presentation_talks.csv")
-    talk_url = {}
-    for r in talks:
-        venue = (r.get("venue") or "").strip()
-        year = (r.get("year") or "").strip()
-        url = (r.get("url") or "").strip()
-        if venue and year and url and venue != "WZB":
-            talk_url[(venue, year)] = url
+def parse_presentation_links(links: str) -> dict[str, str]:
+    """Parse optional links column: '2024=https://...;2025=https://...'."""
+    out: dict[str, str] = {}
+    for chunk in (links or "").split(";"):
+        chunk = chunk.strip()
+        if not chunk or "=" not in chunk:
+            continue
+        year, url = chunk.split("=", 1)
+        year, url = year.strip(), url.strip()
+        if year and url:
+            out[year] = url
+    return out
 
-    def link_years(venue: str, years: str, fmt: str) -> str:
+
+def build_presentations():
+    # Single CSV: venue inventory + optional year→URL links column.
+    presentations = read_csv("presentations.csv")
+
+    def link_years(years: str, url_by_year: dict[str, str], fmt: str) -> str:
         parts = []
         for part in years.split(","):
             raw = part.strip()
@@ -238,7 +245,7 @@ def build_presentations():
                 continue
             out = raw
             for y in re.findall(r"\b(?:19|20)\d{2}\b", raw):
-                url = talk_url.get((venue, y))
+                url = url_by_year.get(y)
                 if not url:
                     continue
                 if fmt == "md":
@@ -257,17 +264,15 @@ def build_presentations():
     for r in presentations:
         venue = r.get("venue") or ""
         years = r.get("years") or ""
-        n += 1 if years else 1
+        url_by_year = parse_presentation_links(r.get("links") or "")
         if years:
-            bits_html.append(f"{html.escape(venue)} ({link_years(venue, years, 'html')})")
-            bits_typ.append(f"{venue} ({link_years(venue, years, 'typ')})")
-            bits_md.append(f"{venue} ({link_years(venue, years, 'md')})")
+            bits_html.append(f"{html.escape(venue)} ({link_years(years, url_by_year, 'html')})")
+            bits_typ.append(f"{venue} ({link_years(years, url_by_year, 'typ')})")
+            bits_md.append(f"{venue} ({link_years(years, url_by_year, 'md')})")
         else:
             bits_html.append(html.escape(venue))
             bits_typ.append(venue)
             bits_md.append(venue)
-    # recount properly
-    n = 0
     for r in presentations:
         years = r.get("years") or ""
         parts = [p.strip() for p in years.split(",") if p.strip()]
