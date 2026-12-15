@@ -286,12 +286,44 @@ education = read_csv("education.csv")
 awards = read_csv("awards.csv")
 software = read_csv("software.csv")
 presentations = read_csv("presentations.csv")
+presentation_talks = read_csv("presentation_talks.csv")
 teaching = read_csv("teaching.csv")
 service = read_csv("service.csv")
 phd = read_csv("phd.csv")
 extra = read_csv("extra.csv")
 award_links = {(r.get("match") or "").strip(): (r.get("url") or "").strip()
                for r in read_csv("award_links.csv") if (r.get("match") or "").strip()}
+
+# Venue+year → slide/video URL for year hyperlinks in the concatenated venue list.
+# Teaching-only and WZB-home talks are omitted from presentation_talks.csv.
+talk_url_by_venue_year: dict[tuple[str, str], str] = {}
+for r in presentation_talks:
+    venue = (r.get("venue") or "").strip()
+    year = (r.get("year") or "").strip()
+    url = (r.get("url") or "").strip()
+    if not (venue and year and url):
+        continue
+    if venue == "WZB":
+        continue
+    talk_url_by_venue_year[(venue, year)] = url
+
+def link_presentation_years(venue: str, years: str) -> str:
+    """Make individual years hyperlinks when a slide/video URL is known."""
+    if not years:
+        return years
+    parts: list[str] = []
+    for part in years.split(","):
+        raw = part.strip()
+        if not raw:
+            continue
+        ys = re.findall(r"\b(?:19|20)\d{2}\b", raw)
+        out = raw
+        for y in ys:
+            url = talk_url_by_venue_year.get((venue, y))
+            if url:
+                out = out.replace(y, md_link(y, url), 1)
+        parts.append(out)
+    return ", ".join(parts)
 
 def years_is_current(years: str) -> bool | None:
     """True = open-ended/current; False = closed/previous; None = inherit prior row."""
@@ -391,8 +423,8 @@ def soft_line(r: dict) -> str:
 soft_current = [soft_line(r) for r in software if (r.get("status") or "current").strip().lower() != "previous"]
 soft_previous = [soft_line(r) for r in software if (r.get("status") or "").strip().lower() == "previous"]
 
-def count_presentation_years(years: str) -> int:
-    """Count venue×year talks; keynote notes do not add extra counts."""
+def count_presentation_entries(years: str) -> int:
+    """Count venue×year talks (unique years already deduped in CSV); keynote notes do not add extras."""
     parts = [p.strip() for p in (years or "").split(",") if p.strip()]
     n = 0
     for part in parts:
@@ -405,9 +437,10 @@ n_presentations = 0
 for r in presentations:
     venue = r.get("venue") or ""
     years = r.get("years") or ""
-    label = f"{venue} ({years})" if years else venue
+    years_md = link_presentation_years(venue, years) if years else ""
+    label = f"{venue} ({years_md})" if years_md else venue
     pres_bits.append(label)
-    n_presentations += count_presentation_years(years)
+    n_presentations += count_presentation_entries(years)
 pres_body = "Presentations at conferences and seminars including " + "; ".join(pres_bits) + "."
 
 teach_lines = []
@@ -431,14 +464,19 @@ for r in service:
     except ValueError:
         rank = 9
     # Reviewer lists stay plain text (no org linkify — avoids odd partial links)
-    if cat == "Journals" and rank == 3:
+    if cat == "Journals" and rank >= 5:
         line = item
         if years:
             line = f"{line} ({years})"
         svc_reviewer.append(line)
         continue
     item_l = md_link(item, url) if url else linkify(item, ORG_LINKS)
-    if cat == "Journals" and rank == 2 and not item_l.lower().startswith("associate"):
+    item_lc = (item or "").lower()
+    if (
+        cat == "Journals"
+        and not item_lc.startswith("associate")
+        and "guest editor" not in item_lc
+    ):
         line = f"Editorial board: {item_l}"
     else:
         line = item_l
@@ -452,7 +490,9 @@ for r in phd:
     if not name:
         continue
     placement = (r.get("placement") or "").strip()
-    phd_bits.append(f"{name} ({placement})" if placement else name)
+    url = (r.get("url") or "").strip()
+    name_md = md_link(name, url) if url else name
+    phd_bits.append(f"{name_md} ({placement})" if placement else name_md)
 phd_para = "PhDs advised: " + "; ".join(phd_bits) + "."
 
 extra_map = {r.get("type"): r.get("text") for r in extra}
@@ -494,11 +534,11 @@ print(":::")
 # Top-level folds only; subsections nest inside and appear on first open.
 # Counts live on subsections when present (not duplicated on the parent head).
 pos_subs = [
-    fold_md(f"Current ({len(pos_current)})", item_block(pos_current)),
-    fold_md(f"Previous ({len(pos_previous)})", item_block(pos_previous)),
+    fold_md("Current", item_block(pos_current)),
+    fold_md("Previous", item_block(pos_previous)),
 ]
 print(fold_md("Professional positions", "\n".join(pos_subs), level="h2"))
-print(fold_md(f"Education ({len(edu_lines)})", item_block(edu_lines), level="h2"))
+print(fold_md("Education", item_block(edu_lines), level="h2"))
 
 aw_subs = [
     fold_md(f"Prizes and fellowships ({len(aw_prize)})", item_block([award_line(r) for r in aw_prize])),
@@ -547,7 +587,7 @@ for cat, rows in svc_by_cat.items():
     lines = [x[1] for x in rows]
     act_subs.append(fold_md(f"{cat} ({len(lines)})", item_block(lines)))
 teach_intro = "Materials and syllabi: [macartan.github.io/teaching](https://macartan.github.io/teaching/).\n\n"
-act_subs.append(fold_md(f"Teaching ({len(teach_lines)})", teach_intro + item_block(teach_lines)))
+act_subs.append(fold_md("Teaching", teach_intro + item_block(teach_lines)))
 act_subs.append(fold_md(f"PhDs advised ({len(phd_bits)})", phd_para))
 act_subs.append(fold_md(f"Public presentations ({n_presentations})", pres_body))
 print(fold_md("Professional activities", "\n".join(act_subs), level="h2"))

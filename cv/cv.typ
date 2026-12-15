@@ -311,8 +311,8 @@
 
 = Professional positions
 <professional-positions>
-== Current (4)
-<current-4>
+== Current
+<current>
 #strong[2017--] Director #link("https://www.wzb.eu/en/research/political-economy-of-development/institutions-and-political-inequality")[IPI unit];, #link("http://www.wzb.eu")[WZB Berlin Social Science Center] (Berlin)
 
 Honorary Professor (Social Science), #link("https://www.sowi.hu-berlin.de/de/lehrbereiche")[Humboldt University] (Berlin)
@@ -321,8 +321,8 @@ Honorary Professor (Political Science), #link("https://www.tcd.ie/political-scie
 
 Honorary Professor (Economics), #link("https://people.tcd.ie/Profile?Username=MAHUMPHR")[Trinity College Dublin] (Dublin)
 
-== Previous (6)
-<previous-6>
+== Previous
+<previous>
 #strong[2012--2023] Full Professor (Political Science), #link("https://polisci.columbia.edu/")[Columbia University] (New York, NY)
 
 #strong[2008--2012] Associate Professor (Political Science), Columbia University (New York, NY)
@@ -465,7 +465,7 @@ Honorary Professor (Economics), #link("https://people.tcd.ie/Profile?Username=MA
 
 #strong[2];. James Habyarimana, Macartan Humphreys, Daniel N Posner, and Jeremy M Weinstein. #link("https://www.russellsage.org/publications/coethnicity-0")[#emph[Coethnicity: diversity and the dilemmas of collective action];];. Russell Sage Foundation. 2009. #link("https://www.russellsage.org/publications/coethnicity-0")[html]
 
-#strong[1];. Macartan Humphreys, Jeffrey D Sachs, and Joseph E Stiglitz. #emph[Escaping the resource curse];. Columbia university press. 2007.
+#strong[1];. Macartan Humphreys, Jeffrey D Sachs, and Joseph E Stiglitz. #emph[Escaping the resource curse];. Columbia University Press. 2007.
 
 == Peer-reviewed articles (45)
 <peer-reviewed-articles-45>
@@ -489,13 +489,13 @@ Honorary Professor (Economics), #link("https://people.tcd.ie/Profile?Username=MA
 
 #strong[36];. Heike Klüver, Felix Hartmann, Macartan Humphreys, Ferdinand Geissler, and Johannes Giesecke. #link("https://www.pnas.org/doi/epdf/10.1073/pnas.2109543118")[#emph[Incentives can spur COVID-19 vaccination uptake];];. Proceedings of the National Academy of Sciences. e2109543118. 2021. #link("https://macartan.github.io/assets/pdf/papers/2021_incentives.pdf")[pdf] · #link("https://www.pnas.org/doi/epdf/10.1073/pnas.2109543118")[html] · #link("https://doi.org/10.1073/pnas.2109543118")[doi]
 
-#strong[35];. Dennis Egger, Edward Miguel, Shana S. Warren, Ashish Shenoy, Elliott Collins, Dean Karlan, Doug Parkerson, A. Mushfiq Mobarak, Günther Fink, Christopher Udry, Michael Walker, Johannes Haushofer, Magdalena Larreboure, Susan Athey, Paula Lopez-Pena, Salim Benhachmi, Macartan Humphreys, Layna Lowe, Niccoló F. Meriggi, Andrew Wabwire, C. Austin Davis, Utz Johann Pape, Tilman Graff, Maarten Voors, Carolyn Nekesa, and Corey Vernot. #link("https://www.science.org/doi/10.1126/sciadv.abe0997")[#emph[Falling living standards during the COVID-19 crisis: Quantitative evidence from nine developing countries];];. Science advances. eabe0997. 2021. #link("https://macartan.github.io/assets/pdf/papers/2021_COVID_liv_standards.pdf")[pdf] · #link("https://www.science.org/doi/10.1126/sciadv.abe0997")[html] · #link("https://doi.org/10.1126/sciadv.abe0997")[doi]
+#strong[35];. Dennis Egger, Edward Miguel, Shana S. Warren, Ashish Shenoy, Elliott Collins, Dean Karlan, Doug Parkerson, A. Mushfiq Mobarak, Günther Fink, Christopher Udry, Michael Walker, Johannes Haushofer, Magdalena Larreboure, Susan Athey, Paula Lopez-Pena, Salim Benhachmi, Macartan Humphreys, Layna Lowe, Niccoló F. Meriggi, Andrew Wabwire, C. Austin Davis, Utz Johann Pape, Tilman Graff, Maarten Voors, Carolyn Nekesa, and Corey Vernot. #link("https://www.science.org/doi/10.1126/sciadv.abe0997")[#emph[Falling living standards during the COVID-19 crisis: Quantitative evidence from nine developing countries];];. Science Advances. eabe0997. 2021. #link("https://macartan.github.io/assets/pdf/papers/2021_COVID_liv_standards.pdf")[pdf] · #link("https://www.science.org/doi/10.1126/sciadv.abe0997")[html] · #link("https://doi.org/10.1126/sciadv.abe0997")[doi]
 
 #strong[34];. Macartan Humphreys and Alexandra Scacco. #link("https://macartan.github.io/assets/pdf/papers/2020_aggregation.pdf")[#emph[The aggregation challenge];];. World Development. 104806. 2020. #link("https://macartan.github.io/assets/pdf/papers/2020_aggregation.pdf")[pdf]
 
 #strong[33];. Guy Grossman, Macartan Humphreys, and Gabriella Sacramone-Lutz. #link("https://www.journals.uchicago.edu/doi/pdf/10.1086/708339")[#emph[Information technology and political engagement: Mixed evidence from Uganda];];. The Journal of Politics. 1321--1336. 2020. #link("https://macartan.github.io/assets/pdf/papers/2020_tech_pol_engagement_uganda.pdf")[pdf] · #link("https://www.journals.uchicago.edu/doi/pdf/10.1086/708339")[html] · #link("https://doi.org/10.1086/708339")[doi]
 
-#strong[32];. Thad Dunning, Guy Grossman, Macartan Humphreys, Susan D Hyde, Craig McIntosh, Gareth Nellis, Claire L Adida, Eric Arias, Clara Bicalho, Taylor C Boas, and others. #link("https://www.science.org/doi/10.1126/sciadv.aaw2612")[#emph[Voter information campaigns and political accountability: Cumulative findings from a preregistered meta-analysis of coordinated trials];];. Science advances. eaaw2612. 2019. #link("https://macartan.github.io/assets/pdf/papers/2019_voter_account_metaanalysis.pdf")[pdf] · #link("https://www.science.org/doi/10.1126/sciadv.aaw2612")[html] · #link("https://doi.org/10.1126/sciadv.aaw2612")[doi]
+#strong[32];. Thad Dunning, Guy Grossman, Macartan Humphreys, Susan D Hyde, Craig McIntosh, Gareth Nellis, Claire L Adida, Eric Arias, Clara Bicalho, Taylor C Boas, and others. #link("https://www.science.org/doi/10.1126/sciadv.aaw2612")[#emph[Voter information campaigns and political accountability: Cumulative findings from a preregistered meta-analysis of coordinated trials];];. Science Advances. eaaw2612. 2019. #link("https://macartan.github.io/assets/pdf/papers/2019_voter_account_metaanalysis.pdf")[pdf] · #link("https://www.science.org/doi/10.1126/sciadv.aaw2612")[html] · #link("https://doi.org/10.1126/sciadv.aaw2612")[doi]
 
 #strong[31];. Macartan Humphreys, Raul Sanchez de la Sierra, and Peter Van der Windt. #link("https://www.sciencedirect.com/science/article/abs/pii/S0304387818305078")[#emph[Exporting democratic practices: Evidence from a village governance intervention in Eastern Congo];];. Journal of Development Economics. 279--301. 2019. #link("https://macartan.github.io/assets/pdf/https://www.econstor.eu/bitstream/10419/214632/1/Full-text-article-Humphreys-et-al-Exporting-democratic-practices.pdf")[pdf] · #link("https://www.sciencedirect.com/science/article/abs/pii/S0304387818305078")[html] · #link("https://doi.org/10.1016/j.jdeveco.2019.03.011")[doi]
 
@@ -547,7 +547,7 @@ Honorary Professor (Economics), #link("https://people.tcd.ie/Profile?Username=MA
 
 #strong[7];. Macartan Humphreys. #link("https://www.jstor.org/stable/27698135#metadata_info_tab_contents")[#emph[Strategic ratification];];. Public Choice. 191--208. 2007. #link("https://macartan.github.io/assets/pdf/papers/2007_ratification.pdf")[pdf] · #link("https://www.jstor.org/stable/27698135#metadata_info_tab_contents")[html]
 
-#strong[6];. Macartan Humphreys and Jeremy M Weinstein. #link("https://macartan.github.io/assets/pdf/papers/2007_demobilization.pdf")[#emph[Demobilization and reintegration];];. Journal of conflict resolution. 531--567. 2007. #link("https://macartan.github.io/assets/pdf/papers/2007_demobilization.pdf")[pdf]
+#strong[6];. Macartan Humphreys and Jeremy M Weinstein. #link("https://macartan.github.io/assets/pdf/papers/2007_demobilization.pdf")[#emph[Demobilization and reintegration];];. Journal of Conflict Resolution. 531--567. 2007. #link("https://macartan.github.io/assets/pdf/papers/2007_demobilization.pdf")[pdf]
 
 #strong[5];. Macartan Humphreys, William A Masters, and Martin E Sandbu. #link("https://www.cambridge.org/core/journals/world-politics/article/role-of-leaders-in-democratic-deliberations-results-from-a-field-experiment-in-sao-tome-and-principe/72AD6B9F5EC7A83BA08425F918F981A9")[#emph[The role of leaders in democratic deliberations: results from a field experiment in São Tomé and Príncipe];];. World Politics. 583--622. 2006. #link("https://macartan.github.io/assets/pdf/papers/2007_leaders_deliberations.pdf")[pdf] · #link("https://www.cambridge.org/core/journals/world-politics/article/role-of-leaders-in-democratic-deliberations-results-from-a-field-experiment-in-sao-tome-and-principe/72AD6B9F5EC7A83BA08425F918F981A9")[html]
 
@@ -555,9 +555,9 @@ Honorary Professor (Economics), #link("https://people.tcd.ie/Profile?Username=MA
 
 #strong[3];. Macartan Humphreys and Robert Bates. #link("https://www.cambridge.org/core/journals/british-journal-of-political-science/article/political-institutions-and-economic-policies-lessons-from-africa/FE95258ED6F07C0B9C15249B2154B048")[#emph[Political institutions and economic policies: Lessons from Africa];];. British Journal of Political Science. 403--428. 2005. #link("https://macartan.github.io/assets/pdf/papers/2005_lessons_africa.pdf")[pdf] · #link("https://www.cambridge.org/core/journals/british-journal-of-political-science/article/political-institutions-and-economic-policies-lessons-from-africa/FE95258ED6F07C0B9C15249B2154B048")[html]
 
-#strong[2];. Macartan Humphreys. #link("https://journals.sagepub.com/doi/10.1177/0022002705277545")[#emph[Natural resources, conflict, and conflict resolution: Uncovering the mechanisms];];. Journal of conflict resolution. 508--537. 2005. #link("https://macartan.github.io/assets/pdf/papers/2005_JCR_Natural_Resources.pdf")[pdf] · #link("https://journals.sagepub.com/doi/10.1177/0022002705277545")[html]
+#strong[2];. Macartan Humphreys. #link("https://journals.sagepub.com/doi/10.1177/0022002705277545")[#emph[Natural resources, conflict, and conflict resolution: Uncovering the mechanisms];];. Journal of Conflict Resolution. 508--537. 2005. #link("https://macartan.github.io/assets/pdf/papers/2005_JCR_Natural_Resources.pdf")[pdf] · #link("https://journals.sagepub.com/doi/10.1177/0022002705277545")[html]
 
-#strong[1];. Macartan Humphreys. #link("https://www.cairn.info/revue-tiers-monde-2003-2-page-269.htm")[#emph[Aspects économiques des guerres civiles];];. Revue tiers monde. 269--295. 2003. #link("https://www.cairn.info/revue-tiers-monde-2003-2-page-269.htm")[html]
+#strong[1];. Macartan Humphreys. #link("https://www.cairn.info/revue-tiers-monde-2003-2-page-269.htm")[#emph[Aspects économiques des guerres civiles];];. Revue Tiers Monde. 269--295. 2003. #link("https://www.cairn.info/revue-tiers-monde-2003-2-page-269.htm")[html]
 
 == Book chapters (8)
 <book-chapters-8>
@@ -619,21 +619,23 @@ Honorary Professor (Economics), #link("https://people.tcd.ie/Profile?Username=MA
 
 = Professional activities
 <professional-activities>
-== Journals (11)
-<journals-11>
+== Journals (12)
+<journals-12>
 #link("https://www.apsanet.org/apsr")[Associate Editor, American Political Science Review] (2024--)
 
-Editorial board: American Journal of Political Science (2009--2013)
-
-Editorial board: Games (2012--)
+Guest editor, Proceedings of the National Academy of Sciences (PNAS) (2026)
 
 Editorial board: Irish Political Studies (2008--)
 
 Editorial board: Journal of Conflict Resolution (2015--)
 
-Editorial board: Journal of Experimental Political Science (2015--2017)
-
 Editorial board: Political Science Research and Methods (2013--)
+
+Editorial board: American Journal of Political Science (2009--2013)
+
+Editorial board: Games (2012--2019)
+
+Editorial board: Journal of Experimental Political Science (2015--2017)
 
 Editorial board: #link("https://www.apsanet.org/apsr")[American Political Science Review] (2016--2024)
 
@@ -647,19 +649,19 @@ Other: Science, Science Advances, BMJ, PNAS, Norton, Cambridge University Press,
 
 == Professional associations (11)
 <professional-associations-11>
-#link("https://epssnet.org/")[Founding member and secretary, European Political Science Society (EPSS)]
+#link("https://epssnet.org/")[Founding member and secretary, European Political Science Society (EPSS)] (2025--)
 
-#link("https://entwicklungsoekonomischer-ausschuss.de/ueber/subpage1/?lang=en")[Member, German Economics Association Research Group on Development Economics]
+#link("https://egap.org/")[Founding member, Evidence on Governance and Politics (EGAP)] (2008--)
 
-President, Experimental Section, American Political Science Association
-
-#link("https://egap.org/")[Founding member, Evidence on Governance and Politics (EGAP)]
+#link("https://entwicklungsoekonomischer-ausschuss.de/ueber/subpage1/?lang=en")[Member, German Economics Association Research Group on Development Economics] (2018--)
 
 Member, American Political Science Association (2002--)
 
 Member, American Economics Association (various years)
 
-#link("https://www.poverty-action.org/people/macartan-humphreys")[Affiliated researcher, IPA]
+#link("https://www.poverty-action.org/people/macartan-humphreys")[Affiliated researcher, IPA] (c. 2016--)
+
+President, Experimental Section, American Political Science Association (2016--2018)
 
 #link("https://capersconference.wordpress.com/conference/previous-capers/")[Founding member, Contemporary African Political Economy Research Seminar (CAPERS)]
 
@@ -671,67 +673,67 @@ Member, Laboratory in Comparative Ethnic Processes (LiCEP)
 
 == Committees (15)
 <committees-15>
-APCG dissertation prize committee chair (2011)
-
 APSA CP Sage best paper prize (2023)
-
-APSA Comparative Politics Section and Experimental Section best book committees (2010--11)
-
-APSA Experiments Section dissertation prize committee chair (2013)
 
 APSA Heinz Eulau prize committee (2015)
 
+APSA QMMR Sartori Prize Committee chair (2015)
+
+APSA Experiments Section dissertation prize committee chair (2013)
+
 APSA Publications Planning Committee (2013)
 
-APSA QMMR Sartori Prize Committee chair (2015)
+APCG dissertation prize committee chair (2011)
+
+APSA Comparative Politics Section and Experimental Section best book committees (2010--11)
 
 APSA conference section chair, Comparative Politics of Developing Areas (2010)
 
 African Studies Association subtheme chair, New Directions: Politics and Policy (2010)
 
-Member of Executive Committee and Budget Committee, Columbia Institute for African Studies
+Member of Executive Committee and Budget Committee, Columbia Institute for African Studies (2003--2006)
 
 Member, APSR Research Ethics panel
 
 Member, EPSA Diversity Committee
 
+#link("https://www.apsanet.org/TASK-FORCES")[APSA Committee on Human Subjects Research]
+
 Member, Scientific Council of the Institute for Empirical Research in Political Economy
 
 Panelist, National Science Foundation
 
-#link("https://www.apsanet.org/TASK-FORCES")[APSA Committee on Human Subjects Research]
-
 == Advisory boards (4)
 <advisory-boards-4>
-Member of the UN Millennium Development Goals poverty task force (2002--2005)
+#link("https://www.wfp.org/publications/annual-report-strategic-advisory-panel-impact-evaluation-wfp")[Member, Strategic Advisory Panel on Impact Evaluation, World Food Programme] (2021--)
 
 #link("https://cedilprogramme.org/cedil-research-priorities/")[Advisor, Center of Excellence for Development Impact and Learning (CEDIL)]
 
 #link("https://egap.org/")[Director, Evidence in Governance and Politics Network (EGAP)] (2012--2015)
 
-#link("https://www.wfp.org/publications/annual-report-strategic-advisory-panel-impact-evaluation-wfp")[Member, Strategic Advisory Panel on Impact Evaluation, World Food Programme]
+Member of the UN Millennium Development Goals poverty task force (2002--2005)
 
-== Teaching (5)
-<teaching-5>
+== Teaching
+<teaching>
 Materials and syllabi: #link("https://macartan.github.io/teaching/")[macartan.github.io/teaching];.
 
 #strong[Causal inference.] #link("https://macartan.github.io/ci/")[Causal Inference and Experimental Design] (Humboldt); #link("https://integrated-inferences.github.io/short-course/")[Causal models for qualitative inference and mixed methods] (GESIS, 2026)
 
-#strong[Experimental design.] EGAP Learning Days: Ghana (2015); Malawi (2017); Njala College, Sierra Leone (2014); #link("https://egap.github.io/learningdays-resources/abidjan_2026/index.html")[Abidjan (2026)];. Other short courses: Center for Development Strategies, New York (2011); NYU-AD (2015, 2016); Essex Summer School (2016); University of Cologne (2017).
+#strong[Experimental design.] EGAP Learning Days: Ghana (2015); Malawi (2017); Njala College, Sierra Leone (2014); #link("https://egap.github.io/learningdays-resources/abidjan_2026/index.html")[Abidjan (2026)]. Other short courses: Center for Development Strategies, New York (2011); NYU-AD (2015, 2016); Essex Summer School (2016); University of Cologne (2017).
 
-#strong[Development and related.] political economy of development (#link("https://macartan.github.io/assets/pdf/PED_2004_syllabus.doc")[2004];, #link("https://macartan.github.io/assets/pdf/teaching/PED_2010_syllabus.pdf")[2009];, #link("https://macartan.github.io/assets/pdf/teaching/PED_2010_syllabus.pdf")[2010];, #link("https://macartan.github.io/assets/pdf/teaching/PED_2018_syllabus.pdf")[2018];); discrimination and political inequality (#link("https://macartan.github.io/assets/pdf/teaching/POLINQ_2018_syllabus.pdf")[2018];); comparative politics field seminar (#link("https://macartan.github.io/assets/pdf/teaching/CP_2013_syllabus.pdf")[2013];, #link("https://macartan.github.io/assets/pdf/teaching/CP_2014_Handbook.pdf")[2014 handbook];, #link("https://macartan.github.io/assets/pdf/teaching/CP_2014_Handbook.pdf")[2015 handbook];); development strategies / SSDS (#link("https://macartan.github.io/teaching/ssds-2016")[2015--16];, #link("https://macartan.github.io/teaching/ssds-2023")[2023];; Humboldt #link("https://macartan.github.io/teaching/ds-hu-2023")[2023];); political violence (#link("https://macartan.github.io/assets/pdf/teaching/VIOLENCE_2010_syllabus.pdf")[2010];, #link("https://macartan.github.io/assets/pdf/teaching/VIOLENCE_2011_syllabus.pdf")[2011];); ethnic politics (#link("https://macartan.github.io/assets/pdf/teaching/ETH_2008_syllabus.pdf")[2008];); African civil wars (#link("https://macartan.github.io/assets/pdf/teaching/CW_2005_syllabus.pdf")[2005];); African politics (#link("https://macartan.github.io/assets/pdf/teaching/AF_syllabus_2004.pdf")[2004];)
+#strong[Development and related.] political economy of development (#link("https://macartan.github.io/assets/pdf/PED_2004_syllabus.doc")[2004], #link("https://macartan.github.io/assets/pdf/teaching/PED_2010_syllabus.pdf")[2009], #link("https://macartan.github.io/assets/pdf/teaching/PED_2010_syllabus.pdf")[2010], #link("https://macartan.github.io/assets/pdf/teaching/PED_2018_syllabus.pdf")[2018]); discrimination and political inequality (#link("https://macartan.github.io/assets/pdf/teaching/POLINQ_2018_syllabus.pdf")[2018]); comparative politics field seminar (#link("https://macartan.github.io/assets/pdf/teaching/CP_2013_syllabus.pdf")[2013], #link("https://macartan.github.io/assets/pdf/teaching/CP_2014_Handbook.pdf")[2014 handbook], #link("https://macartan.github.io/assets/pdf/teaching/CP_2014_Handbook.pdf")[2015 handbook]); development strategies / SSDS (#link("https://macartan.github.io/teaching/ssds-2016")[2015--16], #link("https://macartan.github.io/teaching/ssds-2023")[2023]; Humboldt #link("https://macartan.github.io/teaching/ds-hu-2023")[2023]); political violence (#link("https://macartan.github.io/assets/pdf/teaching/VIOLENCE_2010_syllabus.pdf")[2010], #link("https://macartan.github.io/assets/pdf/teaching/VIOLENCE_2011_syllabus.pdf")[2011]); ethnic politics (#link("https://macartan.github.io/assets/pdf/teaching/ETH_2008_syllabus.pdf")[2008]); African civil wars (#link("https://macartan.github.io/assets/pdf/teaching/CW_2005_syllabus.pdf")[2005]); African politics (#link("https://macartan.github.io/assets/pdf/teaching/AF_syllabus_2004.pdf")[2004])
 
-#strong[Game theory.] formal theory and political philosophy (#link("https://macartan.github.io/assets/pdf/teaching/Phil_2014_Syllabus.pdf")[2014];); game theory and political theory (#link("https://macartan.github.io/assets/pdf/teaching/GTPT_2008_syllabus.pdf")[2008];, #link("https://macartan.github.io/assets/pdf/teaching/GTPT_2009_syllabus.pdf")[2009];, #link("https://macartan.github.io/assets/pdf/teaching/GTPT_2010_syllabus.pdf")[2010];, #link("https://macartan.github.io/assets/pdf/teaching/GTPT_2011_syllabus.pdf")[2011];); doing game theory (#link("https://macartan.github.io/assets/pdf/teaching/GT_2003_syllabus.pdf")[2003];, #link("https://macartan.github.io/assets/pdf/teaching/GT_2004_syllabus.pdf")[2004];, #link("https://macartan.github.io/assets/pdf/teaching/GT_2005_syllabus.pdf")[2005];)
+#strong[Game theory.] #link("https://macartan.github.io/gt/")[Game Theory] (Humboldt, 2027); formal theory and political philosophy (#link("https://macartan.github.io/assets/pdf/teaching/Phil_2014_Syllabus.pdf")[2014]); game theory and political theory (#link("https://macartan.github.io/assets/pdf/teaching/GTPT_2008_syllabus.pdf")[2008], #link("https://macartan.github.io/assets/pdf/teaching/GTPT_2009_syllabus.pdf")[2009], #link("https://macartan.github.io/assets/pdf/teaching/GTPT_2010_syllabus.pdf")[2010], #link("https://macartan.github.io/assets/pdf/teaching/GTPT_2011_syllabus.pdf")[2011]); doing game theory (#link("https://macartan.github.io/assets/pdf/teaching/GT_2003_syllabus.pdf")[2003], #link("https://macartan.github.io/assets/pdf/teaching/GT_2004_syllabus.pdf")[2004], #link("https://macartan.github.io/assets/pdf/teaching/GT_2005_syllabus.pdf")[2005])
 
-#strong[Research seminars.] senior honors thesis seminar (#link("https://macartan.github.io/assets/pdf/teaching/HON_2014_syllabus.pdf")[2014--15];, #link("https://macartan.github.io/assets/pdf/teaching/HON_2014_syllabus.pdf")[2015--16];, #link("https://macartan.github.io/assets/pdf/teaching/HON_2016_syllabus.pdf")[2016--17];, #link("https://macartan.github.io/teaching/honors-seminar-21-22")[2021--22];); dissertation seminar (#link("https://macartan.github.io/assets/pdf/teaching/DISS_2007_syllabus.pdf")[2007];); #link("https://macartan.github.io/dd_bootcamp/")[DeclareDesign bootcamp] (EUI, 2024); #link("https://macartan.github.io/writing_seminar/")[writing seminar] (Humboldt / Trinity)
+#strong[Research seminars.] senior honors thesis seminar (#link("https://macartan.github.io/assets/pdf/teaching/HON_2014_syllabus.pdf")[2014--15], #link("https://macartan.github.io/assets/pdf/teaching/HON_2014_syllabus.pdf")[2015--16], #link("https://macartan.github.io/assets/pdf/teaching/HON_2016_syllabus.pdf")[2016--17], #link("https://macartan.github.io/teaching/honors-seminar-21-22")[2021--22]); dissertation seminar (#link("https://macartan.github.io/assets/pdf/teaching/DISS_2007_syllabus.pdf")[2007]); #link("https://macartan.github.io/dd_bootcamp/")[DeclareDesign bootcamp] (EUI, 2024); #link("https://macartan.github.io/writing_seminar/")[writing seminar] (Humboldt / Trinity)
 
 == PhDs advised (28)
 <phds-advised-28>
-PhDs advised: Kate Baldwin (Yale); Bernd Beber (NYU; RWI); Abhit Bhandari (Temple); Jasper Cooper (UCSD); Grant Gordon (IRC); Guy Grossman (U Penn); Anselm Hager (Humboldt); Patrice Howard (Social Impact); Salif Jaiteh (IDinsight); Sarah Khan (Yale; American); Jeff Krutz (MSU); Jordan Kyle (IFPRI); Carmen le Foulon (PCU, Chile); Thomas Leavitt (Harvard); Summer Lindsey (Rutgers); Eric Mvukiyehe (World Bank; Duke); Abiola Oyebanjo (Policy Innovation Center); Laura Paler (Pitt; American); Cyrus Samii (NYU); Alexandra Scacco (NYU; WZB); Kunaal Sharma (ETH); Neelanjan Sircar (Centre for Policy Research); Elizabeth Sperber (U Denver); Georgiy Syunyaev (Vanderbilt); Camille Strauss-Kahn; Anna Wilke (Wash U; NYU); Matthew Winters (UIUC); Peter van der Windt (NYU-AD).
+PhDs advised: #link("https://politicalscience.yale.edu/people/kate-baldwin")[Kate Baldwin] (Yale); #link("https://www.giga-hamburg.de/de/das-giga/team/dr-bernd-beber")[Bernd Beber] (NYU; RWI); #link("https://www.abhitbhandari.com/")[Abhit Bhandari] (Temple); #link("https://www.jasper-cooper.com/")[Jasper Cooper] (UCSD); #link("https://essentialimpact.org/about#team")[Grant Gordon] (IRC); #link("https://web.sas.upenn.edu/ggros/")[Guy Grossman] (U Penn); #link("https://www.sowi.hu-berlin.de/de/lehrbereiche/vergleichende-politikwissenschaft/personen/anselm-hager")[Anselm Hager] (Humboldt); #link("https://www.womblebonddickinson.com/us/people/patrice-howard")[Patrice Howard] (Social Impact); #link("https://www.idinsight.org/person/salif-jaiteh/")[Salif Jaiteh] (IDinsight); #link("https://politicalscience.yale.edu/people/sarah-khan")[Sarah Khan] (Yale; American); #link("https://polisci.msu.edu/people/directory/conroy-krutz-jeff.html")[Jeff Krutz] (MSU); #link("https://www.ifpri.org/profile/jordan-kyle")[Jordan Kyle] (IFPRI); #link("https://www.uai.cl/profesores/gobierno/carmen-le-foulon")[Carmen le Foulon] (PCU, Chile); #link("https://www.thomasleavitt.com/")[Thomas Leavitt] (Harvard); #link("https://www.summerlindsey.com/")[Summer Lindsey] (Rutgers); #link("https://scholars.duke.edu/person/eric.mvukiyehe")[Eric Mvukiyehe] (World Bank; Duke); #link("https://abiola1864.github.io/")[Abiola Oyebanjo] (Policy Innovation Center); #link("https://www.laurapaler.com/")[Laura Paler] (Pitt; American); #link("https://as.nyu.edu/faculty/cyrus-samii.html")[Cyrus Samii] (NYU); #link("https://www.wzb.eu/en/persons/alexandra-scacco")[Alexandra Scacco] (NYU; WZB); #link("https://kunaalsharma.com/")[Kunaal Sharma] (ETH); #link("https://cprindia.org/people/neelanjan-sircar/")[Neelanjan Sircar] (Centre for Policy Research); #link("https://liberalarts.du.edu/about/people/liz-sheridan-sperber")[Elizabeth Sperber] (U Denver); #link("https://as.vanderbilt.edu/political-science/bio/georgiy-syunyaev/")[Georgiy Syunyaev] (Vanderbilt); Camille Strauss-Kahn; #link("https://as.nyu.edu/faculty/anna-wilke.html")[Anna Wilke] (Wash U; NYU); #link("https://publish.illinois.edu/mwinters")[Matthew Winters] (UIUC); #link("https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/peter-van-der-windt.html")[Peter van der Windt] (NYU-AD).
 
-== Public presentations (168)
-<public-presentations-173>
-Presentations at conferences and seminars including The Africa Economics Research Consortium (Nairobi) (2001); APSA (2001, 2002, 2004, 2005, 2006, 2007, 2008, 2010, 2013, 2015, 2017, 2021, 2022); Arizona State University (2015); Bamberg (2017); Berghof Foundation (Beirut) (2026); Bocconi (2023, 2025); BYU (2014); Brown University (2009); Brookings (2016); Collège de France (2007); CUNY (2005); Concern (2009); DEval (2019); DFID (Nairobi, Kinshasa, and London) (2012, 2013, 2014, 2017, 2018, 2019); ECPR (Marburg) (2003); EGAP Learning Days (2014, 2015, 2017, 2026); EPSS (2026); ESMT (2026); EUI (2022, 2023, 2026); FU Berlin (2024); Georgetown University (2007); Goodenough College (2013); Göttingen (2017); Gothenburg (2017); Harvard (African Studies) (2003); Harvard (PPE Seminar) (2002, 2015); Harvard (Political Violence Group) (2006); Harvard Academy (2009, 2014); Hebrew University (2013); Heidelberg University (2013, 2017); Hertie School of Governance, Berlin (2013, 2022, 2026); IDRC (Ottawa) (2001); The International Peace Academy (2004, 2005, 2006); The International Peace Institute (2009); The International Peace Research Institute (Oslo) (2001, 2004); International Rescue Committee, NY and DRC (2008, 2010, 2011, 2012); University of Cologne (2017); LMU Munich (2022); LSE (2010, 2012, 2025); Makerere University (2006); Nova Business School, Lisbon (2013); NYU-AD (2015, 2016); Oxford (CSAE) (2000, 2006, 2017 (keynote)); Oxford (Nuffield) (2000, 2005, 2006, 2009, 2013, 2018); MIT (2002, 2016); NYU (2004, 2006, 2008, 2009, 2010, 2012, 2024); Panthéon-Sorbonne University (2022); Polmeth Europe (TCD) (2026 (keynote)); Princeton (2005, 2007, 2010, 2014, 2015); Princeton IAS (2015); Rice University (2015, 2023); Rochester (2009); Rutgers (2011); SEEDEC (keynote) (2017); RWI (2024, 2025); Stanford (2003, 2007, 2009, 2012); SUNY (2010); TU Berlin (2013); Trinity College Dublin (2007, 2009, 2022, 2023, 2024, 2025 (keynote)); Universidad Javeriana (Bogotá) (2003); University of Basel (2026); University of Benin (2020); University of British Columbia (2003, 2011, 2012); UC Berkeley (2012); UC Irvine (2002); UCLA (2002); UC San Diego (2013); UCL (2010, 2013, 2018); University of Konstanz (2015); University of Michigan (2015); University of Maryland (2011); University of Essex (2018); University of Toronto (2013); University of Washington (2012); University of Wisconsin (2016); Wageningen University (2009, 2013); Washington University (2004); WIDER (2022); World Bank (1999, 2009, 2010, 2013, 2014, 2015, 2017); World Food Programme (2020, 2023); WZB (2012, 2013, 2014, 2015, 2016); Yale (2003, 2005, 2006, 2008, 2009, 2021).
+== Public presentations (167)
+<public-presentations-167>
+Presentations at conferences and seminars including The Africa Economics Research Consortium (Nairobi) (2001); APSA (2001, 2002, 2004, 2005, 2006, 2007, 2008, 2010, 2013, 2015, 2017, 2021, 2022); Arizona State University (2015); Bamberg (2017); Berghof Foundation (Beirut) (2026); Bocconi (#link("https://macartan.github.io/slides/202306_Bocconi.html")[2023], #link("https://macartan.github.io/slides/2025_sorting.html")[2025]); BYU (2014); Brown University (2009); Brookings (2016); Collège de France (2007); CUNY (2005); Concern (2009); DEval (2019); DFID (Nairobi, Kinshasa, and London) (2012, 2013, 2014, 2017, 2018, 2019); ECPR (Marburg) (2003); EGAP Learning Days (2014, 2015, 2017, 2026); EPSS (#link("https://macartan.github.io/slides/replication_2026.html")[2026]); ESMT (#link("https://macartan.github.io/slides/lebanon_2026.html")[2026]); EUI (2022, #link("https://macartan.github.io/slides/20231130_sl_cahw.html")[2023], #link("https://macartan.github.io/slides/humanshields_2026.html")[2026]); FU Berlin (#link("https://macartan.github.io/slides/2024_crises.html")[2024]); Georgetown University (2007); Goodenough College (2013); Göttingen (2017); Gothenburg (2017); Harvard (African Studies) (2003); Harvard (PPE Seminar) (2002, 2015); Harvard (Political Violence Group) (2006); Harvard Academy (2009, 2014); Hebrew University (2013); Heidelberg University (2013, 2017); Hertie School of Governance, Berlin (2013, 2022, #link("https://macartan.github.io/slides/trauma_2026.html")[2026]); IDRC (Ottawa) (2001); The International Peace Academy (2004, 2005, 2006); The International Peace Institute (2009); The International Peace Research Institute (Oslo) (2001, 2004); International Rescue Committee, NY and DRC (2008, 2010, 2011, 2012); University of Cologne (2017); LMU Munich (2022); LSE (2010, 2012, 2025); Makerere University (2006); Nova Business School, Lisbon (2013); NYU-AD (2015, 2016); Oxford (CSAE) (2000, 2006, #link("https://podcasts.ox.ac.uk/csae-conference-2017-keynote-reflections-evidence-age-fake-news-and-discredited-expertise")[2017] (keynote)); Oxford (Nuffield) (2000, 2005, 2006, 2009, 2013, 2018); MIT (2002, 2016); NYU (2004, 2006, 2008, 2009, 2010, 2012, 2024); Panthéon-Sorbonne University (2022); Polmeth Europe (TCD) (#link("https://macartan.github.io/slides/polmeth_europe_2026.html")[2026] (keynote)); Princeton (2005, 2007, 2010, 2014, 2015); Princeton IAS (2015); Rice University (2015); Rochester (2009); Rutgers (2011); SEEDEC (keynote) (2017); RWI (#link("https://macartan.github.io/slides/202410_RWI.html")[2024], 2025); Stanford (2003, 2007, 2009, 2012); SUNY (2010); TU Berlin (2013); Trinity College Dublin (2007, 2009, 2022, #link("https://macartan.github.io/slides/tcd_2023.html")[2023], 2024, #link("https://macartan.github.io/slides/2025_TIME_keynote.html")[2025] (keynote)); Universidad Javeriana (Bogotá) (2003); University of Basel (#link("https://macartan.github.io/slides/CAHW.html")[2026]); University of Benin (2020); University of British Columbia (2003, 2011, 2012); UC Berkeley (2012); UC Irvine (2002); UCLA (2002); UC San Diego (2013); UCL (2010, 2013, 2018); University of Konstanz (2015); University of Michigan (2015); University of Maryland (2011); University of Essex (2018); University of Toronto (#link("https://www.youtube.com/watch?v=EXu9eWlLYtE")[2013]); University of Washington (2012); University of Wisconsin (2016); Wageningen University (2009, 2013); Washington University (2004); WIDER (2022); World Bank (1999, 2009, 2010, 2013, 2014, 2015, 2017); World Food Programme (2020, #link("https://macartan.github.io/slides/2020312_humphreys_wfp.html")[2023]); WZB (2012, 2013, 2014, 2015, 2016); Yale (2003, 2005, 2006, 2008, 2009, 2021).
 
 = Other
 <other>

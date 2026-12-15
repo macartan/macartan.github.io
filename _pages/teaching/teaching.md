@@ -35,6 +35,7 @@ Columbia 2003 - 2023; Humboldt 2023-
 
 ### Game theory
 
+* [Game Theory](https://macartan.github.io/gt/) (Humboldt, 2027)
 * w3952 formal theory and political philosophy (cp) [syllabus 2014](../assets/pdf/teaching/Phil_2014_Syllabus.pdf) | [tex](../assets/pdf/teaching/Phil_2014_tex.tex) | [bib](../assets/pdf/teaching/Phil_2014_bib.bib)
 * w4209 game theory and political theory [(2008)](../assets/pdf/teaching/GTPT_2008_syllabus.pdf) | [(2009)](../assets/pdf/teaching/GTPT_2009_syllabus.pdf) | [syllabus 2011](../assets/pdf/teaching/GTPT_2011_syllabus.pdf) | [(2010)](../assets/pdf/teaching/GTPT_2010_syllabus.pdf)
 * w4210 doing game theory [2003](../assets/pdf/teaching/GT_2003_syllabus.pdf) | [2004](../assets/pdf/teaching/GT_2004_syllabus.pdf) | [syllabus 2005](../assets/pdf/teaching/GT_2005_syllabus.pdf) | [notes](../assets/pdf/teaching/GT_2005_notes.pdf)
