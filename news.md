@@ -6,7 +6,7 @@ Recent work retires the top-level projects nav, rebuilds the CV under `cv/` as Q
 
 - Projects nav retired; material moved into research, teaching, and [live projects](/writing/live_projects/).
 - Bibliography layout fields tightened (selected and related bib metadata for writing pages).
-- About page **title** is **about** (nav/page name); visible blurb (`description`) is **bio | cv**. CV slice via `_includes/cv_embed.html`.
+- About page **title** is **about**; CV slice via `_includes/cv_embed.html` (no subtitle/description).
 
 ## Quarto CV (`cv/`)
 

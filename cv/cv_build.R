@@ -217,9 +217,11 @@ years_sort_key <- function(years) {
 }
 
 count_reviewer_journals <- function(lines) {
+  # Count outlets in discipline rows only (not "Research proposals: ...").
   n <- 0L
   for (line in lines) {
-    body <- if (grepl(":", line, fixed = TRUE)) sub("^[^:]*:\\s*", "", line) else line
+    if (!grepl("^(Political science|Economics|Other)\\s*:", line, perl = TRUE)) next
+    body <- sub("^[^:]*:\\s*", "", line)
     parts <- strsplit(body, ",", fixed = TRUE)[[1]]
     n <- n + sum(nzchar(trimws(parts)))
   }
@@ -556,22 +558,16 @@ section_tree <- function(fold) {
     if (identical(cat, "Committees")) {
       boards <- sort_svc_rows(svc_by_cat[["Board memberships"]])
       rows <- sort_svc_rows(rows)
-      body_parts <- character(0)
-      if (length(boards)) {
-        body_parts <- c(
-          body_parts,
-          fold(
-            sprintf("Board memberships (%d)", length(boards)),
-            item_block(vapply(boards, `[[`, "", "line"))
-          )
-        )
-      }
-      if (length(rows)) {
-        body_parts <- c(body_parts, item_block(vapply(rows, `[[`, "", "line")))
-      }
-      if (!length(body_parts)) next
-      n <- length(boards) + length(rows)
-      act_bits <- c(act_bits, fold(sprintf("Committees (%d)", n), paste(body_parts, collapse = "\n\n")))
+      # Boards first (no nested subtitle), then committee lines.
+      lines <- c(
+        vapply(boards, `[[`, "", "line"),
+        vapply(rows, `[[`, "", "line")
+      )
+      if (!length(lines)) next
+      act_bits <- c(
+        act_bits,
+        fold(sprintf("Committees (%d)", length(lines)), item_block(lines))
+      )
       next
     }
     if (!length(rows)) next

@@ -18,7 +18,7 @@ OUT <- file.path(dirname(HERE), "_includes", "cv_embed.html")
 HEADER <- paste(
   "{% comment %}",
   "  Auto-extracted body from cv/_output/cv.html (Quarto chrome stripped).",
-  "  About page title is \"about\" (description \"bio | cv\"); no extra CV heading here.",
+  "  About page title is \"about\"; no extra CV heading here.",
   "  Re-extract after re-rendering the CV; drop .cv-contact and date if present.",
   "{% endcomment %}",
   "<div class=\"cv-embed\">",

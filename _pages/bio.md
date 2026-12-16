@@ -2,7 +2,6 @@
 layout: page
 permalink: /about/
 title: about
-description: bio | cv
 nav: true
 nav_order: 8
 ---
