@@ -68,7 +68,7 @@ DATA = HERE / "data"
 BIB = HERE.parent / "_bibliography" / "papers.bib"
 PDF_BASE = "https://macartan.github.io/assets/pdf/"
 CHAPTER_OFF = {"nellis2019learning", "humphreys2007political"}
-SVC_ORDER = ["Journals", "Professional associations", "Committees", "Advisory boards"]
+SVC_ORDER = ["Journals", "Professional associations", "Committees"]
 TODAY = date.today().strftime("%d %B %Y")
 
 def read_csv(name: str) -> list[dict]:
