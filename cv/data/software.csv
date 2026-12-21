@@ -1,7 +1,0 @@
-year,package,description,authors,url,status
-2025,CausalQueries,"R package to make, update, and query causal models","A. Jacobs, L. Medina, and others",https://cran.r-project.org/package=CausalQueries,current
-2018,DeclareDesign,"R package for diagnosing and improving research designs","G. Blair, J. Cooper, A. Coppock, N. Fultz",https://cran.r-project.org/package=DeclareDesign,current
-2018,DesignLibrary,R package for quickly simulating canonical research designs,"G. Blair, J. Cooper, A. Coppock, C. Correia, L. Medina, N. Fultz",https://cran.r-project.org/package=DesignLibrary,current
-2018,Fabricatr,R package for simulating social science data before it is collected,"G. Blair, J. Cooper, A. Coppock, A. Rudkin, N. Fultz",https://cran.r-project.org/package=Fabricatr,current
-2026,randomizr,R package for random assignment and sampling in experiments,,https://cran.r-project.org/package=randomizr,current
-2018–2026,estimatr,Fast estimators for design-based inference (authorship ended 2026),"G. Blair, J. Cooper, A. Coppock, L. Sonnet, N. Fultz",https://cran.r-project.org/package=estimatr,previous
