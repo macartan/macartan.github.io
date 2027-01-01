@@ -9,7 +9,7 @@ github_repos:
   - replicate-anything/replicateEverything
   - gerasy1987/hiddenmeta
   - macartan/cj_euclid
+  - macartan/hop
 
 previous_repos:
   - DeclareDesign/estimatr
-  - macartan/hop
